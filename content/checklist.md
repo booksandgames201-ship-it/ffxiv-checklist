@@ -18,6 +18,7 @@ Free trial, self-imposed expansion lock: finish A Realm Reborn, Heavensward and 
 - PvP, retainers and the Market Board are left out rather than listed, because the free trial disables them permanently.
 - For crafting beast tribes, reaching the story's last rank counts (Ixal rank 7 Sworn; Moogles and Namazu rank 8 Bloodsworn). You do not need every combat tribe for the "Allied" crossover quest.
 - Every quest, NPC, coordinate and item level was cross-checked against at least two databases. Nothing is marked unverified.
+- Verified 29 November 2026 against *Dawntrail* patch 7.5: every main scenario dungeon, the optional Leveling Roulette dungeons and the 4-player ARR trials all support NPC Duty Support, and Palace of the Dead's early floors were eased back in 7.31.
 
 ### Next Moves
 
