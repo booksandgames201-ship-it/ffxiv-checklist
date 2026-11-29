@@ -1,0 +1,3342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FFXIV Progression Checklist</title>
+<meta name="description" content="Free trial progression checklist for Final Fantasy XIV: A Realm Reborn, Heavensward and Stormblood, locked expansion by expansion.">
+<meta name="theme-color" content="#0a0c0f">
+<meta name="color-scheme" content="dark">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="FFXIV Checklist">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<meta property="og:title" content="FFXIV Progression Checklist">
+<meta property="og:description" content="Every lock, in order — A Realm Reborn, Heavensward and Stormblood, solo with NPCs.">
+<meta property="og:type" content="website">
+<style>
+/* FFXIV Progression Checklist — visual layer
+   Dark charcoal panels, hairline gold trim, per-expansion accents. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+:root {
+  --bg: #0a0c0f;
+  --bg-2: #0e1216;
+  --panel: #161b21;
+  --panel-2: #12161b;
+  --line: rgba(214, 186, 124, .20);
+  --line-strong: rgba(214, 186, 124, .40);
+  --line-soft: rgba(255, 255, 255, .06);
+  --ink: #d8dee4;
+  --ink-2: #b6bfc7;
+  --ink-dim: #8a949d;
+  --ink-faint: #6c757d;
+  --gold: #dcc79a;
+  --gold-dim: #a3916a;
+  --accent: #5aa9d6;
+  --accent-dim: #2c5f7a;
+  --solo: #7cc4a1;
+  --queue: #dda45f;
+  --mixed: #9aa5ae;
+  --skipped: #c08d84;
+
+  --serif: Georgia, "Palatino Linotype", "Book Antiqua", "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --nav-h: 0px;
+  --wrap: 860px;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 620px at 50% -18%, #17202a 0%, transparent 62%),
+    radial-gradient(900px 500px at 100% 100%, #10161c 0%, transparent 60%),
+    var(--bg);
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+/* faint crystal scatter over the whole page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: .16;
+  background-image:
+    radial-gradient(circle at 12% 22%, rgba(216, 199, 154, .55) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 77% 61%, rgba(216, 199, 154, .40) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 34% 84%, rgba(160, 200, 230, .35) 0 1px, transparent 1.6px),
+    radial-gradient(circle at 63% 12%, rgba(216, 199, 154, .30) 0 1px, transparent 1.6px);
+  background-size: 520px 520px, 430px 430px, 610px 610px, 380px 380px;
+}
+
+a { color: var(--accent); text-decoration: none; }
+
+/* ---------- header ---------- */
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: linear-gradient(180deg, rgba(10, 12, 15, .97), rgba(10, 12, 15, .93));
+  backdrop-filter: blur(14px) saturate(120%);
+  -webkit-backdrop-filter: blur(14px) saturate(120%);
+  border-bottom: 1px solid var(--line);
+}
+
+/* overall progress hairline pinned to the very top */
+.top::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(216, 199, 154, .18));
+}
+.top-bar-fill {
+  position: absolute;
+  top: 0; left: 0;
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent-dim), var(--gold));
+  box-shadow: 0 0 10px rgba(220, 199, 154, .35);
+  transition: width .5s cubic-bezier(.2, .7, .2, 1);
+}
+
+.top-inner {
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 9px 14px 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+}
+
+.sigil { width: 20px; height: 20px; flex: 0 0 auto; }
+.sigil .cry { fill: url(#cryg); }
+
+.brand h1 {
+  font-family: var(--serif);
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: .085em;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--gold);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+.brand h1 .pre {
+  font-size: 9px;
+  letter-spacing: .16em;
+  color: var(--gold-dim);
+  border-right: 1px solid var(--line);
+  padding-right: 6px;
+}
+
+.brand .tag {
+  font-size: 8.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 1px 4px;
+  margin-left: auto;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* ---------- tabs ---------- */
+
+.tabs {
+  display: flex;
+  gap: 2px;
+  margin-top: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: var(--ink-dim);
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: .02em;
+  padding: 8px 8px 9px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  cursor: pointer;
+  position: relative;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  border-radius: 3px 3px 0 0;
+  transition: color .15s ease, background .15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.tab:hover { color: var(--ink-2); background: rgba(255, 255, 255, .03); }
+.tab .t-name { display: flex; align-items: baseline; gap: 4px; }
+.tab .t-no {
+  font-family: var(--serif);
+  font-size: 9px;
+  color: var(--gold-dim);
+  letter-spacing: .04em;
+}
+.tab .t-count {
+  font-size: 9.5px;
+  letter-spacing: .06em;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+.tab[aria-selected="true"] {
+  color: var(--gold);
+  background: linear-gradient(180deg, rgba(216, 199, 154, .10), rgba(216, 199, 154, .01));
+}
+.tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  left: 8px; right: 8px; bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.tab[data-done="yes"] .t-count { color: var(--solo); }
+
+/* ---------- layout ---------- */
+
+main {
+  position: relative;
+  z-index: 1;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 0 72px;
+}
+
+.page { display: none; }
+.page.is-active { display: block; animation: fade .22s ease both; }
+@keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+.pad { padding-left: 14px; padding-right: 14px; }
+
+/* ---------- banner ---------- */
+
+.banner {
+  position: relative;
+  height: clamp(158px, 44vw, 244px);
+  background-image: var(--art);
+  background-size: cover;
+  background-position: var(--art-pos, center 38%);
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+.banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, #0a0c0f 0%, rgba(10, 12, 15, .94) 26%, rgba(10, 12, 15, .62) 52%, rgba(10, 12, 15, .28) 100%),
+    linear-gradient(to right, rgba(10, 12, 15, .80) 0%, rgba(10, 12, 15, .28) 55%, transparent 88%);
+}
+.banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 -70px 90px -50px var(--accent-dim);
+  mix-blend-mode: screen;
+  opacity: .5;
+  pointer-events: none;
+}
+.banner-in {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 0 14px 12px;
+  z-index: 2;
+}
+.banner-no {
+  font-family: var(--serif);
+  font-size: 10.5px;
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: .85;
+}
+.banner h2 {
+  font-family: var(--serif);
+  font-size: clamp(23px, 7vw, 34px);
+  font-weight: 500;
+  letter-spacing: .05em;
+  margin: 3px 0 0;
+  color: #f2ece0;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, .85), 0 0 2px rgba(0, 0, 0, .9);
+  line-height: 1.15;
+}
+.banner .rule {
+  height: 1px;
+  margin: 8px 0 7px;
+  background: linear-gradient(90deg, var(--gold), rgba(216, 199, 154, .05));
+  opacity: .55;
+}
+.banner-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 11px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  color: #b9c1c8;
+}
+.banner-meta .dot { color: var(--gold-dim); }
+.banner-meta b { color: var(--gold); font-weight: 600; }
+
+/* ---------- chapter meter ---------- */
+
+.meter {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line-soft);
+  border-bottom: 1px solid var(--line);
+}
+.meter > div {
+  background: var(--panel-2);
+  padding: 8px 10px 9px;
+}
+.meter .m-label {
+  font-size: 9.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+}
+.meter .m-value {
+  font-family: var(--serif);
+  font-size: 15px;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  margin-top: 1px;
+}
+.meter .m-value small { color: var(--ink-faint); font-size: 11px; }
+.meter .m-bar {
+  height: 2px;
+  margin-top: 6px;
+  background: rgba(255, 255, 255, .07);
+  overflow: hidden;
+}
+.meter .m-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent-dim), var(--accent));
+  transition: width .45s cubic-bezier(.2, .7, .2, 1);
+}
+.meter .m-opt .m-bar i { background: linear-gradient(90deg, #4b5560, #8d99a4); }
+.meter .m-skip .m-bar i { background: linear-gradient(90deg, #5c403c, var(--skipped)); }
+.meter .m-lock .m-value { color: var(--gold); }
+
+/* ---------- window panels ---------- */
+
+.window {
+  position: relative;
+  margin: 12px 14px;
+  background: linear-gradient(180deg, #171d24 0%, #111519 100%);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .03) inset, 0 10px 26px -18px #000;
+}
+.window::before, .window::after {
+  content: "";
+  position: absolute;
+  width: 9px; height: 9px;
+  border: 1px solid var(--line-strong);
+  pointer-events: none;
+}
+.window::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+.window::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+
+.window > header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  background: linear-gradient(180deg, rgba(216, 199, 154, .07), rgba(216, 199, 154, .01));
+  border-bottom: 1px solid var(--line);
+}
+.window > header h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.window > header .sub {
+  margin-left: auto;
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+.window .body { padding: 11px 13px 13px; }
+.window .body > * + * { margin-top: 9px; }
+.window p { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+.window p.note { font-size: 11.5px; color: var(--ink-dim); font-style: italic; }
+
+/* gate rows */
+.gates { list-style: none; margin: 0; padding: 0; }
+.gates li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 10px;
+  padding: 7px 0;
+  border-top: 1px solid var(--line-soft);
+  align-items: baseline;
+}
+.gates li:first-child { border-top: 0; padding-top: 0; }
+.gates .g-label { font-size: 13px; color: var(--ink); }
+.gates .g-meta {
+  font-size: 11px;
+  letter-spacing: .05em;
+  color: var(--gold-dim);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.gates .g-detail {
+  grid-column: 1 / -1;
+  font-size: 11.5px;
+  color: var(--ink-dim);
+  line-height: 1.45;
+}
+.gates li.is-lock { border-top: 1px solid var(--line); margin-top: 4px; padding-top: 9px; }
+.gates li.is-lock .g-label { color: var(--gold); }
+.gates li.is-lock .g-meta { color: var(--gold); }
+
+/* the "what must be true before you move on" line */
+.lockline {
+  margin-top: 12px;
+  padding: 10px 11px 11px;
+  border-left: 2px solid var(--accent);
+  background: linear-gradient(90deg, rgba(90, 169, 214, .07), transparent 70%);
+}
+.lockline .lbl {
+  display: block;
+  font-size: 9px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+.lockline p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+/* enforced notes */.enf { margin: 0; padding: 0; list-style: none; }
+.enf li { padding: 9px 0; border-top: 1px solid var(--line-soft); }
+.enf li:first-child { border-top: 0; padding-top: 0; }
+.enf li p { margin: 3px 0 0; }
+.enf .lbl {
+  font-size: 10px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+}
+.enf li[data-who="game"] .lbl { color: var(--accent); }
+.enf li[data-who="lock"] .lbl { color: var(--gold); }
+
+/* ---------- toolbar ---------- */
+
+.toolbar {
+  position: sticky;
+  top: var(--nav-h, 62px);
+  z-index: 20;
+  padding: 9px 14px 9px;
+  background: linear-gradient(180deg, #0a0c0f 0%, #0a0c0f 78%, rgba(10, 12, 15, .96) 100%);
+  border-bottom: 1px solid var(--line-soft);
+  box-shadow: 0 8px 14px -12px #000;
+}
+
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.search svg {
+  position: absolute;
+  left: 9px;
+  width: 13px; height: 13px;
+  opacity: .45;
+  pointer-events: none;
+}
+.search input {
+  width: 100%;
+  background: rgba(0, 0, 0, .35);
+  border: 1px solid var(--line-soft);
+  border-radius: 2px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  padding: 7px 9px 7px 28px;
+  outline: none;
+  transition: border-color .15s ease, background .15s ease;
+}
+.search input::placeholder { color: var(--ink-faint); }
+.search input:focus {
+  border-color: var(--line-strong);
+  background: rgba(0, 0, 0, .5);
+}
+.search .clear {
+  position: absolute;
+  right: 4px;
+  border: 0;
+  background: none;
+  color: var(--ink-faint);
+  font-size: 16px;
+  line-height: 1;
+  padding: 4px 6px;
+  cursor: pointer;
+  display: none;
+}
+.search.has-q .clear { display: block; }
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 7px;
+}
+.filters .sep { display: none; }
+
+.chip-btn {
+  appearance: none;
+  border: 1px solid var(--line-soft);
+  background: rgba(255, 255, 255, .02);
+  color: var(--ink-dim);
+  font: inherit;
+  font-size: 10.5px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  padding: 5px 9px;
+  border-radius: 2px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  transition: all .14s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.chip-btn:hover { color: var(--ink-2); border-color: var(--line); }
+.chip-btn[aria-pressed="true"] {
+  color: var(--gold);
+  border-color: var(--line-strong);
+  background: linear-gradient(180deg, rgba(216, 199, 154, .13), rgba(216, 199, 154, .03));
+}
+.filters .sep {
+  width: 1px;
+  background: var(--line-soft);
+  margin: 3px 4px;
+  flex: 0 0 auto;
+}
+
+/* ---------- sections ---------- */
+
+.sec {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 22px 14px 2px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+.sec h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .19em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.sec .count {
+  margin-left: auto;
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sec .count b { color: var(--ink-2); font-weight: 600; }
+.sec-note {
+  margin: 7px 14px 2px;
+  font-size: 12px;
+  color: var(--ink-faint);
+  font-style: italic;
+}
+.section[data-kind="excluded"] .sec h2 { color: var(--skipped); opacity: .9; }
+.section[data-kind="excluded"] .sec { border-bottom-color: rgba(192, 141, 132, .22); }
+
+/* ---------- items ---------- */
+
+.items { padding: 0 0 2px; }
+
+.item {
+  border-bottom: 1px solid var(--line-soft);
+  position: relative;
+}
+.item:last-child { border-bottom: 0; }
+
+.item-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  width: 100%;
+  padding: 11px 14px 11px 14px;
+  text-align: left;
+}
+
+/* tick */
+.tick {
+  appearance: none;
+  flex: 0 0 auto;
+  width: 26px; height: 26px;
+  margin: 1px 0 0;
+  padding: 0;
+  position: relative;
+  border: 1px solid rgba(216, 199, 154, .52);
+  border-radius: 2px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .05), rgba(0, 0, 0, .28)),
+    rgba(0, 0, 0, .2);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color .16s ease, background .16s ease, box-shadow .16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+/* invisible 6px halo so the box is easier to hit with a thumb */
+.tick::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+.tick::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  opacity: 0;
+  transform: scale(.6) rotate(-8deg);
+  transition: opacity .16s ease, transform .18s cubic-bezier(.2, .8, .3, 1.4);
+  background: no-repeat center / contain
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M4.5 12.6l4.6 4.6L19.5 6.8' fill='none' stroke='%230a0c0f' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+.tick:hover { border-color: var(--gold); }
+.tick:active { transform: scale(.94); }
+.tick[aria-checked="true"] {
+  border-color: rgba(216, 199, 154, .85);
+  background: linear-gradient(180deg, #e3d0a4, #b99f66);
+  box-shadow: 0 0 12px -2px rgba(220, 199, 154, .55);
+}
+.tick[aria-checked="true"]::after { opacity: 1; transform: none; }
+
+.item[data-kind="excluded"] .tick { border-style: dashed; border-color: rgba(192, 141, 132, .35); }
+.item[data-kind="excluded"] .tick[aria-checked="true"] {
+  border-style: solid;
+  border-color: rgba(192, 141, 132, .7);
+  background: linear-gradient(180deg, #c08d84, #8d5d56);
+  box-shadow: 0 0 12px -3px rgba(192, 141, 132, .5);
+}
+
+/* open button */
+.open {
+  appearance: none;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  flex: 1 1 auto;
+  padding: 0;
+  cursor: pointer;
+  min-width: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+.open:focus-visible { outline: 1px solid var(--line-strong); outline-offset: 3px; }
+
+.item-title {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  letter-spacing: .005em;
+  transition: color .2s ease;
+}
+.item-title .rank {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 1px 5px;
+  margin-right: 6px;
+  vertical-align: 1.5px;
+  white-space: nowrap;
+}
+.item-title .note-dot {
+  display: none;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-left: 6px;
+  vertical-align: 3px;
+}
+.item.has-note .note-dot { display: inline-block; }
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 5px;
+}
+.chip {
+  font-size: 9px;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  border: 1px solid var(--line-soft);
+  border-radius: 2px;
+  padding: 1px 5px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.chip[data-a="solo"] { color: var(--solo); border-color: rgba(124, 196, 161, .28); }
+.chip[data-a="queue"] { color: var(--queue); border-color: rgba(221, 164, 95, .28); }
+.chip[data-a="mixed"] { color: var(--mixed); border-color: rgba(154, 165, 174, .24); }
+
+.gist {
+  display: block;
+  margin-top: 5px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #939da6;
+}
+
+.caret {
+  flex: 0 0 auto;
+  width: 12px; height: 12px;
+  margin: 6px 0 0 2px;
+  opacity: .35;
+  transition: transform .2s ease, opacity .2s ease;
+  background: no-repeat center / contain
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 9l6 6 6-6' fill='none' stroke='%23d8c79a' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+}
+.item.is-open .caret { transform: rotate(180deg); opacity: .75; }
+
+/* done state */
+.item.is-done .item-title { color: var(--ink-faint); text-decoration: line-through; text-decoration-color: rgba(140, 150, 158, .45); text-decoration-thickness: 1px; }
+.item.is-done .gist { color: #6f7880; }
+.item.is-done .chips { opacity: .5; }
+.item[data-kind="excluded"].is-done .item-title { color: #7d625e; }
+.item[data-kind="excluded"].is-done .tick { text-decoration-color: transparent; }
+
+/* body */
+.item-body {
+  display: none;
+  padding: 0 14px 14px 50px;
+}
+.item.is-open .item-body { display: block; animation: fade .18s ease both; }
+.item-body p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--ink-2);
+}
+.item-body p + p { margin-top: 8px; }
+.item-body em { color: #cfd6dc; font-style: italic; }
+.item-body strong { color: var(--ink); font-weight: 600; }
+.item-body .coord {
+  color: var(--gold-dim);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.note-wrap { margin-top: 11px; }
+.note-wrap label {
+  display: block;
+  font-size: 9.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 4px;
+}
+.note-wrap textarea {
+  width: 100%;
+  min-height: 44px;
+  resize: vertical;
+  background: rgba(0, 0, 0, .32);
+  border: 1px solid var(--line-soft);
+  border-left: 2px solid var(--accent-dim);
+  border-radius: 2px;
+  color: var(--ink-2);
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.5;
+  padding: 6px 8px;
+  outline: none;
+}
+.note-wrap textarea:focus { border-color: var(--line); border-left-color: var(--accent); }
+.note-wrap textarea::placeholder { color: #5a636b; }
+
+/* ---------- overview ---------- */
+
+.hero {
+  position: relative;
+  padding: 22px 14px 18px;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.hero-art {
+  position: absolute;
+  inset: 0;
+  background-image: var(--art);
+  background-size: cover;
+  background-position: center 30%;
+  opacity: .38;
+  filter: saturate(.45) brightness(.85);
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 12, 15, .35) 0%, rgba(10, 12, 15, .72) 55%, var(--bg) 100%);
+}
+.hero > * { position: relative; z-index: 1; }
+.hero > .hero-art {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.hero .eyebrow {
+  font-size: 10px;
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: .8;
+}
+.hero h2 {
+  font-family: var(--serif);
+  font-size: clamp(21px, 6.4vw, 30px);
+  font-weight: 500;
+  letter-spacing: .04em;
+  line-height: 1.2;
+  margin: 6px 0 0;
+  color: #f2ece0;
+}
+.hero p.lede {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-2);
+  max-width: 46ch;
+}
+.hero .totals {
+  display: flex;
+  gap: 18px;
+  margin-top: 16px;
+}
+.hero .tot {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.hero .tot b {
+  font-family: var(--serif);
+  font-size: 20px;
+  font-weight: 500;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+.hero .tot span {
+  font-size: 9.5px;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 14px 14px 0;
+}
+@media (min-width: 620px) { .tiles { grid-template-columns: repeat(3, 1fr); } }
+
+.tile {
+  appearance: none;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  position: relative;
+  padding: 10px 11px 11px;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: linear-gradient(180deg, #171d24, #111519);
+  overflow: hidden;
+  transition: border-color .16s ease, transform .16s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.tile:hover { border-color: var(--line-strong); }
+.tile:active { transform: scale(.995); }
+.tile::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: var(--accent);
+  opacity: .75;
+}
+.tile .tl-no {
+  display: block;
+  font-family: var(--serif);
+  font-size: 9px;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+}
+.tile .tl-name {
+  display: block;
+  font-family: var(--serif);
+  font-size: 15px;
+  letter-spacing: .03em;
+  color: var(--gold);
+  margin-top: 2px;
+}
+.tile .tl-meta {
+  display: block;
+  font-size: 10.5px;
+  letter-spacing: .05em;
+  color: var(--ink-faint);
+  margin-top: 3px;
+}
+.tile .tl-bar {
+  display: block;
+  height: 2px;
+  margin-top: 9px;
+  background: rgba(255, 255, 255, .07);
+}
+.tile .tl-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--accent-dim), var(--accent));
+  transition: width .45s cubic-bezier(.2, .7, .2, 1);
+}
+.tile .tl-count {
+  display: block;
+  margin-top: 6px;
+  font-size: 9.5px;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  font-variant-numeric: tabular-nums;
+}
+.tile[data-accent="hw"]::before { background: #a9d8e8; }
+.tile[data-accent="hw"] .tl-bar i { background: linear-gradient(90deg, #34586b, #a9d8e8); }
+.tile[data-accent="sb"]::before { background: #d8735e; }
+.tile[data-accent="sb"] .tl-bar i { background: linear-gradient(90deg, #6d3329, #d8735e); }
+
+/* next moves */
+.moves { padding: 0 14px; }
+.move {
+  position: relative;
+  border-left: 1px solid var(--line);
+  padding: 0 0 14px 16px;
+  margin-left: 5px;
+}
+.move:last-child { padding-bottom: 2px; }
+.move::before {
+  content: "";
+  position: absolute;
+  left: -4px; top: 5px;
+  width: 7px; height: 7px;
+  transform: rotate(45deg);
+  border: 1px solid var(--gold-dim);
+  background: #0e1216;
+}
+.move .mv-no {
+  font-family: var(--serif);
+  font-size: 10px;
+  letter-spacing: .2em;
+  color: var(--gold-dim);
+  text-transform: uppercase;
+}
+.move h3 {
+  margin: 3px 0 0;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.move p { margin: 5px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--ink-2); }
+.move ul { margin: 7px 0 0; padding-left: 15px; }
+.move li { font-size: 12.5px; line-height: 1.55; color: var(--ink-dim); margin-top: 4px; }
+.move .jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 9px;
+  font-size: 10.5px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid rgba(90, 169, 214, .3);
+  border-radius: 2px;
+  padding: 4px 8px;
+  background: rgba(90, 169, 214, .06);
+  cursor: pointer;
+  appearance: none;
+  font-family: inherit;
+}
+.move .jump:hover { border-color: rgba(90, 169, 214, .6); }
+
+/* rules list */
+.rules { list-style: none; margin: 0; padding: 0; }
+.rules li {
+  display: grid;
+  grid-template-columns: 88px 1fr;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid var(--line-soft);
+  align-items: start;
+}
+.rules li:first-child { border-top: 0; padding-top: 0; }
+.rules .r-k {
+  font-size: 9.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold-dim);
+  padding-top: 2px;
+}
+.rules .r-v { font-size: 12.5px; line-height: 1.55; color: var(--ink-2); }
+.rules .r-v strong { color: var(--ink); }
+
+.plain { list-style: none; margin: 0; padding: 0; }
+.plain li {
+  position: relative;
+  padding: 6px 0 6px 14px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink-dim);
+}
+.plain li::before {
+  content: "";
+  position: absolute;
+  left: 2px; top: 13px;
+  width: 4px; height: 4px;
+  transform: rotate(45deg);
+  background: var(--gold-dim);
+  opacity: .6;
+}
+
+/* empty + reset */
+.empty {
+  display: none;
+  padding: 26px 14px 30px;
+  text-align: center;
+  color: var(--ink-faint);
+  font-size: 12.5px;
+}
+.page.is-empty .empty { display: block; }
+
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 20px 14px 0;
+  border-top: 1px solid var(--line-soft);
+  margin-top: 22px;
+}
+.footer-actions .spacer { flex: 1 1 auto; }
+.btn {
+  appearance: none;
+  font: inherit;
+  font-size: 10.5px;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  background: rgba(255, 255, 255, .02);
+  border: 1px solid var(--line-soft);
+  border-radius: 2px;
+  padding: 6px 10px;
+  cursor: pointer;
+  transition: all .14s ease;
+}
+.btn:hover { color: var(--ink-2); border-color: var(--line); }
+.btn.danger { color: #b58079; border-color: rgba(181, 128, 121, .3); }
+.btn.danger:hover { color: #e0a19a; border-color: rgba(224, 161, 154, .55); background: rgba(181, 128, 121, .08); }
+.btn.confirm { color: #0a0c0f; background: #c08d84; border-color: #c08d84; }
+
+.saved {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translate(-50%, 12px);
+  background: rgba(20, 26, 32, .96);
+  border: 1px solid var(--line);
+  color: var(--gold);
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  padding: 7px 13px;
+  border-radius: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+  z-index: 60;
+}
+.saved.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* desktop scrollbar, kept quiet */
+@supports (scrollbar-width: thin) {
+  html { scrollbar-width: thin; scrollbar-color: #2c333a transparent; }
+}
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: #232a31;
+  border: 3px solid #0a0c0f;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover { background: #333c45; }
+
+
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="top-bar-fill"></div>
+  <div class="top-inner">
+    <div class="brand">
+      <svg class="sigil" viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="cryg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f2e6c6"/>
+            <stop offset=".55" stop-color="#d8c79a"/>
+            <stop offset="1" stop-color="#8a7a55"/>
+          </linearGradient>
+        </defs>
+        <path class="cry" d="M16 1.5l6.2 8.1-2.4 12.6L16 30.5 12.2 22.2 9.8 9.6z" opacity=".95"/>
+        <path d="M16 1.5l6.2 8.1-6.2 3.1-6.2-3.1z" fill="#fff8e2" opacity=".55"/>
+        <path d="M9.8 9.6L16 12.7l6.2-3.1-2.4 12.6L16 30.5z" fill="#0a0c0f" opacity=".18"/>
+      </svg>
+      <h1><span class="pre">XIV</span> Progression Checklist</h1>
+      <span class="tag">Free Trial</span>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="Chapters">
+    <button class="tab" type="button" role="tab" data-tab="overview" aria-selected="true">
+      <span class="t-name">Overview</span>
+    </button>
+    <button class="tab" type="button" role="tab" data-tab="arr" aria-selected="false">
+      <span class="t-name"><span class="t-no">I</span>Reborn</span>
+      <span class="t-count">0/11</span>
+    </button>
+    <button class="tab" type="button" role="tab" data-tab="hw" aria-selected="false">
+      <span class="t-name"><span class="t-no">II</span>Heavensward</span>
+      <span class="t-count">0/10</span>
+    </button>
+    <button class="tab" type="button" role="tab" data-tab="sb" aria-selected="false">
+      <span class="t-name"><span class="t-no">III</span>Stormblood</span>
+      <span class="t-count">0/10</span>
+    </button>
+    </nav>
+  </div>
+</div>
+
+<main>
+<section class="page" data-page="overview" role="tabpanel" style="--accent:#5aa9d6;--accent-dim:#2c5f7a">
+  <div class="hero">
+    <div class="hero-art" style="--art:url('assets/arr.webp')"></div>
+    <div class="eyebrow">Free trial · three expansions</div>
+    <h2>Finish each realm completely before crossing into the next.</h2>
+    <p class="lede">A Realm Reborn, Heavensward and Stormblood, each locked behind its own gates: story, flight, Deep Dungeons, beast tribes and a full set of tome gear. 73 things to do, 31 of them hard locks. Solo with NPCs everywhere the game allows.</p>
+    <div class="totals">
+      <div class="tot"><b data-tot="mandatory">0</b><span>locks cleared</span></div>
+      <div class="tot"><b data-tot="optional">0</b><span>optional done</span></div>
+      <div class="tot"><b data-tot="skipped">0</b><span>skipped on purpose</span></div>
+    </div>
+  </div>
+
+  <div class="tiles">
+    <button class="tile" type="button" data-tile="arr" data-accent="arr">
+      <span class="tl-no">Chapter I</span>
+      <span class="tl-name">A Realm Reborn</span>
+      <span class="tl-meta">Patches 2.0 – 2.55 · lock ilvl 130</span>
+      <span class="tl-bar"><i data-tb></i></span>
+      <span class="tl-count" data-tn>0 of 0 locked items done</span>
+    </button>
+    <button class="tile" type="button" data-tile="hw" data-accent="hw">
+      <span class="tl-no">Chapter II</span>
+      <span class="tl-name">Heavensward</span>
+      <span class="tl-meta">Patches 3.0 – 3.56 · lock ilvl 270</span>
+      <span class="tl-bar"><i data-tb></i></span>
+      <span class="tl-count" data-tn>0 of 0 locked items done</span>
+    </button>
+    <button class="tile" type="button" data-tile="sb" data-accent="sb">
+      <span class="tl-no">Chapter III</span>
+      <span class="tl-name">Stormblood</span>
+      <span class="tl-meta">Patches 4.0 – 4.56 · lock ilvl 400</span>
+      <span class="tl-bar"><i data-tb></i></span>
+      <span class="tl-count" data-tn>0 of 0 locked items done</span>
+    </button>
+  </div>
+
+  <section class="window">
+    <header><h3>Next moves</h3><span class="sub">start here</span></header>
+    <div class="body"><div class="moves">
+      <div class="move">
+        <div class="mv-no">Step 1</div>
+        <h3>Finish your Level 50 job quest and open the Artifact coffer</h3>
+        <span class="chips" style="margin-top:6px"><span class="chip">~15m</span><span class="chip">solo</span></span>
+        <p>Your keystone Level 50 ability, plus a full ilvl 90 set that instantly clears every item-level gate for the next 60 main story quests. Do this before touching a single 2.1 quest.</p>
+        
+        <button class="jump" type="button" data-target="arr-job">Open that item</button>
+      </div>
+<div class="move">
+        <div class="mv-no">Step 2</div>
+        <h3>Pick up the three long unlock chains in one trip</h3>
+        <span class="chips" style="margin-top:6px"><span class="chip">~1h</span><span class="chip">solo</span></span>
+        <p>Mor Dhona for Crystal Tower, New Gridania for Palace of the Dead and the Ixali society. All three then run in parallel with the 2.1–2.55 story.</p>
+        <ul><li><strong>Mor Dhona, Revenant's Toll (<span class="coord">X:21.8 Y:8.1</span>)</strong> — <em>Legacy of Allag</em> from the Outlandish Man.</li><li><strong>New Gridania, Carline Canopy (<span class="coord">X:12.0 Y:13.1</span>)</strong> — <em>The House That Death Built</em> from Nojiro Marujiro, which opens Palace of the Dead in Quarrymill.</li><li><strong>New Gridania, Adders' Nest (<span class="coord">X:9.9 Y:11.4</span>)</strong> — <em>A Bad Bladder</em> from Scarlet, the Ixali airship storyline. Then spend 15 minutes a day on your crafter and gatherer.</li></ul>
+        <button class="jump" type="button" data-target="arr-tower">Open that item</button>
+      </div>
+<div class="move">
+        <div class="mv-no">Step 3</div>
+        <h3>Clear the five optional dungeons with bots and unlock your Squadron</h3>
+        <span class="chips" style="margin-top:6px"><span class="chip">~2.5h</span><span class="chip">solo</span></span>
+        <p>Vesper Bay and your Grand Company headquarters have the blue quests for Halatali, the Sunken Temple of Qarn, Cutter's Cry, Dzemael Darkhold and the Aurum Vale. Run each once with Duty Support, finish Hunting Log Rank 2, and take the promotion to Second Lieutenant.</p>
+        
+        <button class="jump" type="button" data-target="arr-squadron">Open that item</button>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="window">
+    <header><h3>The rules</h3><span class="sub">what this list assumes</span></header>
+    <div class="body"><ul class="rules">
+      <li><span class="r-k">Progress</span><span class="r-v">base <em>A Realm Reborn</em> is cleared (2.0, <em>The Ultimate Weapon</em>). No post-2.0 combat or side content has been started.</span></li>
+      <li><span class="r-k">Account</span><span class="r-v">strictly free trial: capped at Level 70 and Stormblood 4.56. No Market Board, no retainers, no PvP, 300,000 gil cap.</span></li>
+      <li><span class="r-k">Groups</span><span class="r-v">solo with NPCs wherever the game allows (Duty Support, Grand Company Squadron). Real players only for the MSQ-forced 8-player trials and the 24-player Crystal Tower series; every other group duty stays optional.</span></li>
+      <li><span class="r-k">Pace</span><span class="r-v">story plus key unlocks. Full spoilers allowed: quest names, boss names, payoffs.</span></li>
+      <li><span class="r-k">Gear lock</span><span class="r-v">full Augmented Poetics gear on the main job before leaving each expansion (ilvl 130 / 270 / 400), plus one crafter and one gatherer at each expansion's cap, alongside that chapter's crafting beast tribe and Custom Deliveries.</span></li>
+      <li><span class="r-k">Structure</span><span class="r-v">one chapter per expansion. 8-player normal raids and trials stay optional in their home chapter, with a note on when to return and solo them unsynced.</span></li>
+    </ul></div>
+  </section>
+
+  <section class="window">
+    <header><h3>How this list was built</h3><span class="sub">73 items</span></header>
+    <div class="body"><ul class="plain">
+      <li>PvP, retainers and the Market Board are left out rather than listed, because the free trial disables them permanently.</li>
+      <li>For crafting beast tribes, reaching the story's last rank counts (Ixal rank 7 Sworn; Moogles and Namazu rank 8 Bloodsworn). You do not need every combat tribe for the &quot;Allied&quot; crossover quest.</li>
+      <li>Every quest, NPC, coordinate and item level was cross-checked against at least two databases. Nothing is marked unverified.</li>
+    </ul></div>
+  </section>
+
+  <div class="footer-actions">
+    <button class="btn danger" type="button" data-reset="all">Reset everything</button>
+    <span class="spacer"></span>
+    <span style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)">Saved on this device</span>
+  </div>
+</section>
+<section class="page" data-page="arr" role="tabpanel" style="--accent:#5aa9d6;--accent-dim:#2c5f7a;--art-pos:center 34%">
+  <div class="banner" style="--art:url('assets/arr.webp')">
+    <div class="banner-in">
+      <div class="banner-no">Chapter I · Patches 2.0 – 2.55</div>
+      <h2>A Realm Reborn</h2>
+      <div class="rule"></div>
+      <div class="banner-meta">Level <b>50</b><span class="dot">·</span>Lock <b>ilvl 130</b></div>
+    </div>
+  </div>
+
+  <div class="meter">
+    <div class="m-lock">
+      <div class="m-label">Mandatory <span data-n="mandatory">0/0</span></div>
+      <div class="m-bar"><i data-bar="mandatory"></i></div>
+    </div>
+    <div class="m-opt">
+      <div class="m-label">Optional <span data-n="optional">0/0</span></div>
+      <div class="m-bar"><i data-bar="optional"></i></div>
+    </div>
+    <div class="m-skip">
+      <div class="m-label">Skipped <span data-n="excluded">0/0</span></div>
+      <div class="m-bar"><i data-bar="excluded"></i></div>
+    </div>
+  </div>
+
+  <section class="window">
+  <header><h3>Gates</h3><span class="sub">Level 50 · lock ilvl 130</span></header>
+  <div class="body">
+    <ul class="gates">
+      <li><span class="g-label">Base 2.0 finale</span><span class="g-meta">Lv 50 · ilvl 42</span><span class="g-detail">Castrum Meridianum, The Praetorium, The Porta Decumana</span></li>
+      <li><span class="g-label">Patch 2.2</span><span class="g-meta">Lv 50 · ilvl 60</span><span class="g-detail">The Whorleater (Hard), Leviathan</span></li>
+      <li><span class="g-label">Patch 2.3</span><span class="g-meta">Lv 50 · ilvl 65</span><span class="g-detail">The Striking Tree (Hard), Ramuh</span></li>
+      <li><span class="g-label">Patch 2.4</span><span class="g-meta">Lv 50 · ilvl 80</span><span class="g-detail">Snowcloak, The Akh Afah Amphitheatre (Hard), Shiva</span></li>
+      <li><span class="g-label">Patch 2.5 / 2.55</span><span class="g-meta">Lv 50 · ilvl 90</span><span class="g-detail">The Keeper of the Lake, The Chrysalis (Nabriales)</span></li>
+      <li class="is-lock"><span class="g-label">Your lock</span><span class="g-meta">ilvl 130</span><span class="g-detail">Augmented Ironworks from Auriana in Mor Dhona (<span class="coord">X:22.7 Y:6.7</span>)</span></li>
+    </ul>
+    <div class="lockline"><span class="lbl">The gate</span><p>Before you walk through the Steps of Judgment into Ishgard: full ilvl 130 Augmented Ironworks on the main job, the Crystal Tower trilogy and Palace of the Dead floor 50 cleared, all five optional leveling dungeons run with NPCs, and a Level 50 crafter plus gatherer with the Ixali airship story finished.</p></div>
+    <p>Recommended level is <strong>50</strong>. Stay in 2.x until every mandatory item is ticked: the free trial is capped at 70, not 50, so the 80 post-ARR story quests and the Crystal Tower runs will push the main job to roughly 52–53 before Ishgard. That is normal — every instanced duty level-syncs you down, and the cushion is useful in Heavensward.</p><p class="note"><em>The 8-player Steps of Faith trial from 2.55 was reworked into a solo duty in Patch 6.2, so Nabriales is the last multiplayer fight of 2.x.</em></p>
+  </div>
+</section>
+
+  <div class="toolbar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#d8c79a" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="#d8c79a" stroke-width="2" stroke-linecap="round"/></svg>
+      <input class="search-input" type="search" placeholder="Find a quest, NPC or place…" aria-label="Search this chapter" autocomplete="off">
+      <button class="clear" type="button" aria-label="Clear search">&times;</button>
+    </div>
+    <div class="filters">
+      <button class="chip-btn" type="button" data-fk="all" aria-pressed="true">All</button>
+      <button class="chip-btn" type="button" data-fk="mandatory" aria-pressed="false">Mandatory</button>
+      <button class="chip-btn" type="button" data-fk="optional" aria-pressed="false">Optional</button>
+      <button class="chip-btn" type="button" data-fk="excluded" aria-pressed="false">Skipped</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button class="chip-btn" type="button" data-left aria-pressed="false">What's left</button>
+      <button class="chip-btn" type="button" data-fa="solo" aria-pressed="false">Solo</button>
+      <button class="chip-btn" type="button" data-fa="group" aria-pressed="false">Needs players</button>
+    </div>
+  </div>
+
+  <section class="section" data-kind="mandatory">
+  <div class="sec"><h2>Mandatory</h2><span class="count" data-sec="mandatory">0 / 11 done</span></div>
+  
+  <div class="items">
+<article class="item" data-id="arr-job" data-kind="mandatory" data-access="solo" data-search="level 50 class &amp; job quest finale your keystone level 50 ability, plus a free ilvl 90 artifact coffer that clears every item-level gate for the next 60 quests. finish your job's last class quest before you touch a single patch quest. the coffer it hands you is a full ilvl 90 artifact set: equipping it lifts your average item level from around 45 to 80+ in one go, which covers the first two crystal tower raids as well. lv 50 ilvl 45–50 ~1h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Level 50 Class &amp; Job Quest Finale done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Level 50 Class &amp; Job Quest Finale<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 50</span><span class="chip">ilvl 45–50</span><span class="chip">~1h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Your keystone Level 50 ability, plus a free ilvl 90 Artifact coffer that clears every item-level gate for the next 60 quests.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Finish your job's last class quest before you touch a single patch quest. The coffer it hands you is a full ilvl 90 Artifact set: equipping it lifts your average item level from around 45 to 80+ in one go, which covers the first two Crystal Tower raids as well.</p>
+    <div class="note-wrap">
+      <label for="n-arr-job">Note</label>
+      <textarea id="n-arr-job" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="arr-tower" data-kind="mandatory" data-access="queue" data-search="crystal tower alliance raid trilogy the 24-player raid chain the game hard-forces before 2.55's finale — and g'raha tia's origin story. starts with legacy of allag (outlandish man, mor dhona x:21.8 y:8.1) and runs through the labyrinth of the ancients, syrcus tower and the world of darkness. needs the duty finder; queues pop in 5–10 minutes and the runs play like a guided tour. the story sets up g'raha tia's central role in the overarching plot. lv 50 ilvl 55/70/90 ~2.5h queue">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Crystal Tower Alliance Raid Trilogy done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Crystal Tower Alliance Raid Trilogy<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 50</span><span class="chip">ilvl 55/70/90</span><span class="chip">~2.5h</span><span class="chip" data-a="queue">Needs players</span></span>
+      <span class="gist">The 24-player raid chain the game hard-forces before 2.55's finale — and G'raha Tia's origin story.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Starts with <em>Legacy of Allag</em> (Outlandish Man, Mor Dhona <span class="coord">X:21.8 Y:8.1</span>) and runs through <em>The Labyrinth of the Ancients</em>, <em>Syrcus Tower</em> and <em>The World of Darkness</em>. Needs the Duty Finder; queues pop in 5–10 minutes and the runs play like a guided tour. The story sets up G'raha Tia's central role in the overarching plot.</p>
+    <div class="note-wrap">
+      <label for="n-arr-tower">Note</label>
+      <textarea id="n-arr-tower" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="arr-dungeons" data-kind="mandatory" data-access="solo" data-search="all 5 optional arr leveling dungeons via duty support five dungeons you skipped in 2.0, all retrofitted with npc bots, all needed for grand company promotions. clear halatali (hallo halatali, lv 20), the sunken temple of qarn (braving new depths, lv 35), cutter's cry (dishonor before death, lv 38), dzemael darkhold (fort of fear, lv 44) and the aurum vale (going for gold, lv 47). entirely solo with duty support npcs. lv 20–47 no ilvl ~2.5h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark All 5 Optional ARR Leveling Dungeons via Duty Support done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">All 5 Optional ARR Leveling Dungeons via Duty Support<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 20–47</span><span class="chip">no ilvl</span><span class="chip">~2.5h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Five dungeons you skipped in 2.0, all retrofitted with NPC bots, all needed for Grand Company promotions.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Clear <em>Halatali</em> (<em>Hallo Halatali</em>, Lv 20), <em>The Sunken Temple of Qarn</em> (<em>Braving New Depths</em>, Lv 35), <em>Cutter's Cry</em> (<em>Dishonor Before Death</em>, Lv 38), <em>Dzemael Darkhold</em> (<em>Fort of Fear</em>, Lv 44) and <em>The Aurum Vale</em> (<em>Going for Gold</em>, Lv 47). Entirely solo with Duty Support NPCs.</p>
+    <div class="note-wrap">
+      <label for="n-arr-dungeons">Note</label>
+      <textarea id="n-arr-dungeons" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="arr-potd" data-kind="mandatory" data-access="solo" data-search="palace of the dead: floors 1–50 edda pureheart's story, resolved — and the prerequisite for stormblood's deep dungeon. unlocked by the house that death built (nojiro marujiro, new gridania x:12.0 y:13.1). choose &quot;enter with a fixed party&quot; while alone to keep the run entirely solo. the early floors were heavily eased in patch 7.31. lv 17 no ilvl ~3.5h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Palace of the Dead: Floors 1–50 done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Palace of the Dead: Floors 1–50<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 17</span><span class="chip">no ilvl</span><span class="chip">~3.5h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Edda Pureheart's story, resolved — and the prerequisite for Stormblood's Deep Dungeon.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Unlocked by <em>The House That Death Built</em> (Nojiro Marujiro, New Gridania <span class="coord">X:12.0 Y:13.1</span>). Choose &quot;Enter with a Fixed Party&quot; while alone to keep the run entirely solo. The early floors were heavily eased in Patch 7.31.</p>
+    <div class="note-wrap">
+      <label for="n-arr-potd">Note</label>
+      <textarea id="n-arr-potd" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="arr-chocobo" data-kind="mandatory" data-access="solo" data-search="chocobo companion &amp; saddlebag turn your mount into an ai tank, healer or dps, and double your inventory with 70 saddlebag slots. unlocked by my feisty little chocobo (docette, south shroud / camp tranquil x:17.0 y:28.2). the chocobo fights beside you in the open world for gysahl greens; the saddlebag matters twice as much on a trial account, which has no retainers. lv 30 no ilvl ~20m solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Chocobo Companion &amp; Saddlebag done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Chocobo Companion &amp; Saddlebag<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 30</span><span class="chip">no ilvl</span><span class="chip">~20m</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Turn your mount into an AI tank, healer or DPS, and double your inventory with 70 saddlebag slots.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Unlocked by <em>My Feisty Little Chocobo</em> (Docette, South Shroud / Camp Tranquil <span class="coord">X:17.0 Y:28.2</span>). The chocobo fights beside you in the open world for Gysahl Greens; the saddlebag matters twice as much on a trial account, which has no retainers.</p>
+    <div class="note-wrap">
+      <label for="n-arr-chocobo">Note</label>
+      <textarea id="n-arr-chocobo" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="arr-squadron" data-kind="mandatory" data-access="solo" data-search="grand company second lieutenant &amp; adventurer squadron your own 8-npc barracks — the only way to run several dungeons without real players. clear grand company hunting log ranks 1–2 and the promotion quests up to second lieutenant, then take rising to the challenge (limsa upper decks x:11.5 y:10.9) and squadron and commander at your gc headquarters. lv 47 no ilvl ~2h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Grand Company Second Lieutenant &amp; Adventurer Squadron done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Grand Company Second Lieutenant &amp; Adventurer Squadron<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 47</span><span class="chip">no ilvl</span><span class="chip">~2h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Your own 8-NPC barracks — the only way to run several dungeons without real players.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Clear Grand Company Hunting Log Ranks 1–2 and the promotion quests up to Second Lieutenant, then take <em>Rising to the Challenge</em> (Limsa Upper Decks <span class="coord">X:11.5 Y:10.9</span>) and <em>Squadron and Commander</em> at your GC headquarters.</p>
+    <div class="note-wrap">
+      <label for="n-arr-squadron">Note</label>
+      <textarea id="n-arr-squadron" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="arr-glamour" data-kind="mandatory" data-access="solo" data-search="glamour, dyes, aesthetician &amp; the gold saucer outfit plates, hairstyles and the arcade hub, in under an hour. complete if i had a glamour and color your world (swyrgeim, western thanalan / vesper bay x:12.6 y:14.3), beauty is only scalp deep (s'dhodjbi, limsa upper decks x:11.1 y:11.0) and it could happen to you (well-heeled youth, ul'dah steps of nald x:9.6 y:9.0). lv 15 no ilvl ~45m solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Glamour, Dyes, Aesthetician &amp; the Gold Saucer done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Glamour, Dyes, Aesthetician &amp; the Gold Saucer<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 15</span><span class="chip">no ilvl</span><span class="chip">~45m</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Outfit plates, hairstyles and the arcade hub, in under an hour.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Complete <em>If I Had a Glamour</em> and <em>Color Your World</em> (Swyrgeim, Western Thanalan / Vesper Bay <span class="coord">X:12.6 Y:14.3</span>), <em>Beauty Is Only Scalp Deep</em> (S'dhodjbi, Limsa Upper Decks <span class="coord">X:11.1 Y:11.0</span>) and <em>It Could Happen to You</em> (Well-heeled Youth, Ul'dah Steps of Nald <span class="coord">X:9.6 Y:9.0</span>).</p>
+    <div class="note-wrap">
+      <label for="n-arr-glamour">Note</label>
+      <textarea id="n-arr-glamour" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="arr-hildibrand" data-kind="mandatory" data-access="mixed" data-search="hildibrand adventures (arr) the comedy detective serial. its three 8-player trials can be skipped now and soloed later. starts with the rise and fall of gentlemen (wymond, ul'dah steps of nald x:9.8 y:8.7) and introduces godbert, nashu, briardien and gilgamesh. every quest step is solo; to avoid queueing for battle on the big bridge, the dragon's neck and battle in the big keep, pause at those doors and solo them unsynced at level 70. briardien comes back in heavensward's scholasticate chain. lv 50 ilvl 50–90 ~3h mixed">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Hildibrand Adventures (ARR) done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Hildibrand Adventures (ARR)<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 50</span><span class="chip">ilvl 50–90</span><span class="chip">~3h</span><span class="chip" data-a="mixed">Mixed</span></span>
+      <span class="gist">The comedy detective serial. Its three 8-player trials can be skipped now and soloed later.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Starts with <em>The Rise and Fall of Gentlemen</em> (Wymond, Ul'dah Steps of Nald <span class="coord">X:9.8 Y:8.7</span>) and introduces Godbert, Nashu, Briardien and Gilgamesh. Every quest step is solo; to avoid queueing for <em>Battle on the Big Bridge</em>, <em>The Dragon's Neck</em> and <em>Battle in the Big Keep</em>, pause at those doors and solo them unsynced at Level 70. Briardien comes back in Heavensward's Scholasticate chain.</p>
+    <div class="note-wrap">
+      <label for="n-arr-hildibrand">Note</label>
+      <textarea id="n-arr-hildibrand" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="arr-postmoogle" data-kind="mandatory" data-access="solo" data-search="delivery moogle side story world-building vignettes about the minor npcs and guildmasters you have already met. unlocked by of errant epistles (klynthota, mor dhona x:30.4 y:13.7, after the 2.3 msq guardians of eorzea). lv 50 ilvl 50 ~3h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Delivery Moogle Side Story done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Delivery Moogle Side Story<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 50</span><span class="chip">ilvl 50</span><span class="chip">~3h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">World-building vignettes about the minor NPCs and guildmasters you have already met.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Unlocked by <em>Of Errant Epistles</em> (Klynthota, Mor Dhona <span class="coord">X:30.4 Y:13.7</span>, after the 2.3 MSQ <em>Guardians of Eorzea</em>).</p>
+    <div class="note-wrap">
+      <label for="n-arr-postmoogle">Note</label>
+      <textarea id="n-arr-postmoogle" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="arr-crafting" data-kind="mandatory" data-access="solo" data-search="1 crafter &amp; 1 gatherer to 50 + ixali society level a crafter on free quest materials while building the ixal an airship to ayatlan. unlocked by a bad bladder (scarlet, new gridania x:9.9 y:11.4). you help the exiled ehcatl nine build a ship to the floating continent of ayatlan, funding crafter levels with free quest materials; the gatherer levels through class quests and levequests. daily-allowance gated over roughly 12 days at about 15 minutes a day. counts as done at the story's end, rank 7 sworn. lv 1–50 no ilvl ~4h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark 1 Crafter &amp; 1 Gatherer to 50 + Ixali Society done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">1 Crafter &amp; 1 Gatherer to 50 + Ixali Society<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 1–50</span><span class="chip">no ilvl</span><span class="chip">~4h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Level a crafter on free quest materials while building the Ixal an airship to Ayatlan.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Unlocked by <em>A Bad Bladder</em> (Scarlet, New Gridania <span class="coord">X:9.9 Y:11.4</span>). You help the exiled Ehcatl Nine build a ship to the floating continent of Ayatlan, funding crafter levels with free quest materials; the gatherer levels through class quests and levequests. Daily-allowance gated over roughly 12 days at about 15 minutes a day. Counts as done at the story's end, Rank 7 Sworn.</p>
+    <div class="note-wrap">
+      <label for="n-arr-crafting">Note</label>
+      <textarea id="n-arr-crafting" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="arr-ironworks" data-kind="mandatory" data-access="solo" data-search="full augmented ironworks set (ilvl 130) the gear lock. about 4,075 poetics, and it carries you to level 55 in heavensward. weapon, armour and accessories from auriana in mor dhona (x:22.7 y:6.7). the poetics arrive naturally from first-time clear bonuses on your 2.1–2.55 duties and the crystal tower runs. lv 50 ilvl 130 ~1h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Full Augmented Ironworks Set (ilvl 130) done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Full Augmented Ironworks Set (ilvl 130)<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 50</span><span class="chip">ilvl 130</span><span class="chip">~1h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">The gear lock. About 4,075 Poetics, and it carries you to Level 55 in Heavensward.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Weapon, armour and accessories from Auriana in Mor Dhona (<span class="coord">X:22.7 Y:6.7</span>). The Poetics arrive naturally from first-time clear bonuses on your 2.1–2.55 duties and the Crystal Tower runs.</p>
+    <div class="note-wrap">
+      <label for="n-arr-ironworks">Note</label>
+      <textarea id="n-arr-ironworks" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+  <section class="section" data-kind="optional">
+  <div class="sec"><h2>Optional</h2><span class="count" data-sec="optional">0 / 10 done</span></div>
+  <p class="sec-note">Ranked by value. Everything here is genuinely skippable.</p>
+  <div class="items">
+<article class="item" data-id="arr-coils" data-kind="optional" data-access="queue" data-search="the coils of bahamut the true epilogue to 1.0: louisoix's fate, phoenix, and alisaie's turn. savage-tuned — never queue for it. starts with primal awakening (urianger, the waking sands x:6.0 y:4.9). it has no duty support and is in no roulette. come back at level 70 in ilvl 400 scaevan and solo almost every turn unsynced via unrestricted party; t9 nael and t8 want a burst opener at 70. lv 50 ilvl 70–123 ~3h queue">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark The Coils of Bahamut done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 1 · Raids</span>The Coils of Bahamut<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 50</span><span class="chip">ilvl 70–123</span><span class="chip">~3h</span><span class="chip" data-a="queue">Needs players</span></span>
+      <span class="gist">The true epilogue to 1.0: Louisoix's fate, Phoenix, and Alisaie's turn. Savage-tuned — never queue for it.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Starts with <em>Primal Awakening</em> (Urianger, The Waking Sands <span class="coord">X:6.0 Y:4.9</span>). It has no Duty Support and is in no roulette. Come back at Level 70 in ilvl 400 Scaevan and solo almost every turn unsynced via Unrestricted Party; T9 Nael and T8 want a burst opener at 70.</p>
+    <div class="note-wrap">
+      <label for="n-arr-coils">Note</label>
+      <textarea id="n-arr-coils" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="arr-tamtara" data-kind="optional" data-access="mixed" data-search="the tam-tara deepcroft (hard) edda's horror sequel, the atmospheric bridge between level 16 tam-tara and palace of the dead floor 50. unlocked by corpse groom (paiyo reiyo, ul'dah steps of nald x:12.2 y:8.1). no duty support: run it with adventurer squadron bots, or solo it unsynced in about six minutes once the main job reaches 60. lv 50 ilvl 70 ~20m mixed">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark The Tam-Tara Deepcroft (Hard) done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 2 · Dungeons</span>The Tam-Tara Deepcroft (Hard)<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 50</span><span class="chip">ilvl 70</span><span class="chip">~20m</span><span class="chip" data-a="mixed">Mixed</span></span>
+      <span class="gist">Edda's horror sequel, the atmospheric bridge between Level 16 Tam-Tara and Palace of the Dead floor 50.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Unlocked by <em>Corpse Groom</em> (Paiyo Reiyo, Ul'dah Steps of Nald <span class="coord">X:12.2 Y:8.1</span>). No Duty Support: run it with Adventurer Squadron bots, or solo it unsynced in about six minutes once the main job reaches 60.</p>
+    <div class="note-wrap">
+      <label for="n-arr-tamtara">Note</label>
+      <textarea id="n-arr-tamtara" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="arr-loredungeons" data-kind="optional" data-access="mixed" data-search="post-arr lore dungeons five amdapor and wanderer's palace runs: the war of the magi setup, and a happy ending for the tonberries. unlocked in mor dhona and vesper bay by ghosts of amdapor, one night in amdapor, trauma queen, for keep's sake and not easy being green. run the wanderer's palace and its hard mode with squadron bots at 50, or solo all five unsynced at 60. lv 50 ilvl 45–90 ~1.5h mixed">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Post-ARR Lore Dungeons done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 3 · Dungeons</span>Post-ARR Lore Dungeons<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 50</span><span class="chip">ilvl 45–90</span><span class="chip">~1.5h</span><span class="chip" data-a="mixed">Mixed</span></span>
+      <span class="gist">Five Amdapor and Wanderer's Palace runs: the War of the Magi setup, and a happy ending for the Tonberries.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Unlocked in Mor Dhona and Vesper Bay by <em>Ghosts of Amdapor</em>, <em>One Night in Amdapor</em>, <em>Trauma Queen</em>, <em>For Keep's Sake</em> and <em>Not Easy Being Green</em>. Run <em>The Wanderer's Palace</em> and its Hard mode with Squadron bots at 50, or solo all five unsynced at 60.</p>
+    <div class="note-wrap">
+      <label for="n-arr-loredungeons">Note</label>
+      <textarea id="n-arr-loredungeons" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="arr-minstrel" data-kind="optional" data-access="queue" data-search="ultima's bane &amp; odin (urth's fount) two primal rematches with unique glamour drops; two minutes each unsynced at 60–70. unlocked by the ultimate ballad (alys, mor dhona x:21.7 y:8.6) and fear and odin in the shroud (scarlet, new gridania x:9.9 y:11.4). lv 50 ilvl 61/95 ~20m queue">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Ultima's Bane &amp; Odin (Urth's Fount) done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 4 · Trials</span>Ultima's Bane &amp; Odin (Urth's Fount)<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 50</span><span class="chip">ilvl 61/95</span><span class="chip">~20m</span><span class="chip" data-a="queue">Needs players</span></span>
+      <span class="gist">Two primal rematches with unique glamour drops; two minutes each unsynced at 60–70.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Unlocked by <em>The Ultimate Ballad</em> (Alys, Mor Dhona <span class="coord">X:21.7 Y:8.6</span>) and <em>Fear and Odin in the Shroud</em> (Scarlet, New Gridania <span class="coord">X:9.9 Y:11.4</span>).</p>
+    <div class="note-wrap">
+      <label for="n-arr-minstrel">Note</label>
+      <textarea id="n-arr-minstrel" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="arr-extremes" data-kind="optional" data-access="queue" data-search="arr extreme primal mounts seven extreme primals whose horses combine into the golden kirin. garuda, titan, ifrit, leviathan, mog, ramuh and shiva extreme, unlocked through urianger in the waking sands after primal awakening. one to two minutes per kill solo unsynced at level 70. the horses combine into kirin via a legend for a legend in mor dhona. lv 50 ilvl 65–95 ~2h queue">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark ARR Extreme Primal Mounts done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 5 · Trials</span>ARR Extreme Primal Mounts<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 50</span><span class="chip">ilvl 65–95</span><span class="chip">~2h</span><span class="chip" data-a="queue">Needs players</span></span>
+      <span class="gist">Seven Extreme primals whose horses combine into the golden Kirin.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Garuda, Titan, Ifrit, Leviathan, Mog, Ramuh and Shiva Extreme, unlocked through Urianger in the Waking Sands after <em>Primal Awakening</em>. One to two minutes per kill solo unsynced at Level 70. The horses combine into Kirin via <em>A Legend for a Legend</em> in Mor Dhona.</p>
+    <div class="note-wrap">
+      <label for="n-arr-extremes">Note</label>
+      <textarea id="n-arr-extremes" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="arr-bluemage" data-kind="optional" data-access="solo" data-search="blue mage &amp; the masked carnivale a solo-only puzzle job: learn monster spells in the open world, then fight 31 arena bosses. unlocked by out of the blue (zealous yellowjacket, limsa lower decks x:10.0 y:11.0). the job caps at level 70 on the free trial, which is its own cap. lv 50 caps 70 ~4–10h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Blue Mage &amp; the Masked Carnivale done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 6 · Cosmetics</span>Blue Mage &amp; the Masked Carnivale<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 50</span><span class="chip">caps 70</span><span class="chip">~4–10h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">A solo-only puzzle job: learn monster spells in the open world, then fight 31 arena bosses.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Unlocked by <em>Out of the Blue</em> (Zealous Yellowjacket, Limsa Lower Decks <span class="coord">X:10.0 Y:11.0</span>). The job caps at Level 70 on the free trial, which is its own cap.</p>
+    <div class="note-wrap">
+      <label for="n-arr-bluemage">Note</label>
+      <textarea id="n-arr-bluemage" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="arr-zodiac" data-kind="optional" data-access="mixed" data-search="zodiac weapon, first stage only a glowing job weapon. stop at zenith — do not start the 40-hour atma and animus book grind. starts with the weaponsmith of legend (nedrick ironheart, vesper bay x:12.0 y:14.3), introduces gerolt and rowena, and needs amdapor keep plus the two 8-player trials a relic reborn: the chimera and the hydra. soloable unsynced at 60. lv 50 ilvl 80–90 ~1.5h mixed">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Zodiac Weapon, First Stage Only done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 7 · Relic</span>Zodiac Weapon, First Stage Only<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 50</span><span class="chip">ilvl 80–90</span><span class="chip">~1.5h</span><span class="chip" data-a="mixed">Mixed</span></span>
+      <span class="gist">A glowing job weapon. Stop at Zenith — do not start the 40-hour Atma and Animus book grind.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Starts with <em>The Weaponsmith of Legend</em> (Nedrick Ironheart, Vesper Bay <span class="coord">X:12.0 Y:14.3</span>), introduces Gerolt and Rowena, and needs <em>Amdapor Keep</em> plus the two 8-player trials <em>A Relic Reborn: The Chimera</em> and <em>The Hydra</em>. Soloable unsynced at 60.</p>
+    <div class="note-wrap">
+      <label for="n-arr-zodiac">Note</label>
+      <textarea id="n-arr-zodiac" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="arr-materia" data-kind="optional" data-access="solo" data-search="materia melding &amp; desynthesis meld stats into your own gear and break dungeon loot into rare crafting materials. forging the spirit, waking the spirit and melding materia muchly (mutamix bubblypots, central thanalan x:23.7 y:13.6), plus gone to pieces (syntgoht, ul'dah steps of thal x:14.0 y:10.1). lv 19–30 no ilvl ~25m solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Materia Melding &amp; Desynthesis done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 8 · Crafting</span>Materia Melding &amp; Desynthesis<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 19–30</span><span class="chip">no ilvl</span><span class="chip">~25m</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Meld stats into your own gear and break dungeon loot into rare crafting materials.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p><em>Forging the Spirit</em>, <em>Waking the Spirit</em> and <em>Melding Materia Muchly</em> (Mutamix Bubblypots, Central Thanalan <span class="coord">X:23.7 Y:13.6</span>), plus <em>Gone to Pieces</em> (Syntgoht, Ul'dah Steps of Thal <span class="coord">X:14.0 Y:10.1</span>).</p>
+    <div class="note-wrap">
+      <label for="n-arr-materia">Note</label>
+      <textarea id="n-arr-materia" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="arr-tribes" data-kind="optional" data-access="solo" data-search="arr combat allied societies four daily storylines about the non-tempered outcasts of each tribe — and 30 real days each. amalj'aa, sylphs, kobolds and sahagin, unlocked at your gc headquarters after the level 41 msq. arr tribes lack the reputation scaling of later expansions, so each takes about 30 days of dailies to reach rank 4 trusted. lv 41–50 no ilvl ~7h each solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark ARR Combat Allied Societies done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 9 · Beast Tribes</span>ARR Combat Allied Societies<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 41–50</span><span class="chip">no ilvl</span><span class="chip">~7h each</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Four daily storylines about the non-tempered outcasts of each tribe — and 30 real days each.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Amalj'aa, Sylphs, Kobolds and Sahagin, unlocked at your GC headquarters after the Level 41 MSQ. ARR tribes lack the reputation scaling of later expansions, so each takes about 30 days of dailies to reach Rank 4 Trusted.</p>
+    <div class="note-wrap">
+      <label for="n-arr-tribes">Note</label>
+      <textarea id="n-arr-tribes" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="arr-chocoraising" data-kind="optional" data-access="solo" data-search="chocobo raising &amp; dyeing recolour your companion's plumage and train it past rank 10. unlocked by bird in hand (luquelot, central shroud / bentbranch meadows x:20.4 y:22.8). trial accounts cannot buy housing stables, so use the public stables at bentbranch or lean on gold saucer racing via so you want to be a jockey. lv 30 no ilvl ~30m solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Chocobo Raising &amp; Dyeing done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 10 · Cosmetics</span>Chocobo Raising &amp; Dyeing<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 30</span><span class="chip">no ilvl</span><span class="chip">~30m</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Recolour your companion's plumage and train it past Rank 10.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Unlocked by <em>Bird in Hand</em> (Luquelot, Central Shroud / Bentbranch Meadows <span class="coord">X:20.4 Y:22.8</span>). Trial accounts cannot buy housing stables, so use the public stables at Bentbranch or lean on Gold Saucer racing via <em>So You Want to Be a Jockey</em>.</p>
+    <div class="note-wrap">
+      <label for="n-arr-chocoraising">Note</label>
+      <textarea id="n-arr-chocoraising" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+  <section class="section" data-kind="excluded">
+  <div class="sec"><h2>Deliberately skipped</h2><span class="count" data-sec="excluded">0 / 5 done</span></div>
+  <p class="sec-note">Tick these once you have decided against them, so the list accounts for every piece of content.</p>
+  <div class="items">
+<article class="item" data-id="arr-x-zodiac" data-kind="excluded" data-access="none" data-search="zodiac weapon stages past zenith (atma, animus, novus, nexus, zeta) a 40-to-60-hour fate and nine-book mob-camping grind for an ilvl 135 weapon that a level 55 dungeon drop immediately outclasses. ~40–60h">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Zodiac Weapon stages past Zenith (Atma, Animus, Novus, Nexus, Zeta) done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Zodiac Weapon stages past Zenith (Atma, Animus, Novus, Nexus, Zeta)<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">~40–60h</span></span>
+      <span class="gist">A 40-to-60-hour FATE and nine-book mob-camping grind for an ilvl 135 weapon that a Level 55 dungeon drop immediately outclasses.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    
+    <div class="note-wrap">
+      <label for="n-arr-x-zodiac">Note</label>
+      <textarea id="n-arr-x-zodiac" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="arr-x-sightseeing" data-kind="excluded" data-access="none" data-search="arr sightseeing log (a sight to behold) 80 vistas with no visual markers, requiring pixel-specific ledges during rare real-time weather and hour windows. heavensward and stormblood replace this with glowing orbs.">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark ARR Sightseeing Log (A Sight to Behold) done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">ARR Sightseeing Log (<em>A Sight to Behold</em>)<span class="note-dot"></span></span>
+      <span class="chips"></span>
+      <span class="gist">80 vistas with no visual markers, requiring pixel-specific ledges during rare real-time weather and hour windows. Heavensward and Stormblood replace this with glowing orbs.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    
+    <div class="note-wrap">
+      <label for="n-arr-x-sightseeing">Note</label>
+      <textarea id="n-arr-x-sightseeing" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="arr-x-allied" data-kind="excluded" data-access="none" data-search="maxing all four arr combat tribes for friends forever requires 60+ real-world days of repetitive dailies with almost no story until a final 20-minute crossover quest.">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Maxing all four ARR combat tribes for Friends Forever done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Maxing all four ARR combat tribes for <em>Friends Forever</em><span class="note-dot"></span></span>
+      <span class="chips"></span>
+      <span class="gist">Requires 60+ real-world days of repetitive dailies with almost no story until a final 20-minute crossover quest.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    
+    <div class="note-wrap">
+      <label for="n-arr-x-allied">Note</label>
+      <textarea id="n-arr-x-allied" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="arr-x-fishing" data-kind="excluded" data-access="none" data-search="big fishing (feast of famine) pure rng weather-window waiting that can take dozens of hours for a single title.">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Big Fishing (Feast of Famine) done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Big Fishing (<em>Feast of Famine</em>)<span class="note-dot"></span></span>
+      <span class="chips"></span>
+      <span class="gist">Pure RNG weather-window waiting that can take dozens of hours for a single title.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    
+    <div class="note-wrap">
+      <label for="n-arr-x-fishing">Note</label>
+      <textarea id="n-arr-x-fishing" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="arr-x-pvp" data-kind="excluded" data-access="none" data-search="pvp (wolves' den, frontline) &amp; retainer ventures fully locked out on free trial accounts anyway.">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark PvP (Wolves' Den, Frontline) &amp; Retainer Ventures done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">PvP (Wolves' Den, Frontline) &amp; Retainer Ventures<span class="note-dot"></span></span>
+      <span class="chips"></span>
+      <span class="gist">Fully locked out on free trial accounts anyway.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    
+    <div class="note-wrap">
+      <label for="n-arr-x-pvp">Note</label>
+      <textarea id="n-arr-x-pvp" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+
+  <section class="window">
+  <header><h3>Enforced</h3><span class="sub">what actually stops you</span></header>
+  <div class="body"><ul class="enf">
+      <li data-who="game"><span class="lbl">By the game</span><p>Heavensward is blocked until all 80 quests of the 2.1–2.55 Main Scenario (<em>A Realm Awoken</em> through <em>Before the Dawn</em>) are cleared, along with the Level 30 job unlock, the three Hard-mode starter primals (Ifrit, Garuda, Titan), the patch primals (Good King Moggle Mog XII, Leviathan, Ramuh, Shiva Hard), <em>The Chrysalis</em>, two 4-player patch dungeons (<em>Snowcloak</em> and <em>The Keeper of the Lake</em>, both with Duty Support) and the entire 24-player Crystal Tower trilogy.</p></li>
+      <li data-who="lock"><span class="lbl">By your lock</span><p>Palace of the Dead floor 50, the five optional leveling dungeons with bots, Hildibrand and Postmoogle, Grand Company Second Lieutenant plus Squadron, Level 50 crafter and gatherer with the Ixali airship story, and full ilvl 130 Augmented Ironworks.</p></li>
+  </ul></div>
+</section>
+
+  <div class="empty">Nothing matches that filter.</div>
+
+  <div class="footer-actions">
+    <button class="btn danger" type="button" data-reset="arr">Reset chapter</button>
+    <span class="spacer"></span>
+    <span style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)">Saved on this device</span>
+  </div>
+</section>
+<section class="page" data-page="hw" role="tabpanel" style="--accent:#a9d8e8;--accent-dim:#39627a;--art-pos:center 26%">
+  <div class="banner" style="--art:url('assets/hw.webp')">
+    <div class="banner-in">
+      <div class="banner-no">Chapter II · Patches 3.0 – 3.56</div>
+      <h2>Heavensward</h2>
+      <div class="rule"></div>
+      <div class="banner-meta">Level <b>50–60</b><span class="dot">·</span>Lock <b>ilvl 270</b></div>
+    </div>
+  </div>
+
+  <div class="meter">
+    <div class="m-lock">
+      <div class="m-label">Mandatory <span data-n="mandatory">0/0</span></div>
+      <div class="m-bar"><i data-bar="mandatory"></i></div>
+    </div>
+    <div class="m-opt">
+      <div class="m-label">Optional <span data-n="optional">0/0</span></div>
+      <div class="m-bar"><i data-bar="optional"></i></div>
+    </div>
+    <div class="m-skip">
+      <div class="m-label">Skipped <span data-n="excluded">0/0</span></div>
+      <div class="m-bar"><i data-bar="excluded"></i></div>
+    </div>
+  </div>
+
+  <section class="window">
+  <header><h3>Gates</h3><span class="sub">Level 50–60 · lock ilvl 270</span></header>
+  <div class="body">
+    <ul class="gates">
+      <li><span class="g-label">Entry (3.0 start)</span><span class="g-meta">Lv 50 · ilvl 100</span><span class="g-detail">The Dusk Vigil</span></li>
+      <li><span class="g-label">Base 3.0 finale</span><span class="g-meta">Lv 60 · ilvl 142</span><span class="g-detail">The Aetherochemical Research Facility, The Singularity Reactor (King Thordan)</span></li>
+      <li><span class="g-label">Patch 3.1</span><span class="g-meta">Lv 60 · ilvl 180</span><span class="g-detail">The Antitower</span></li>
+      <li><span class="g-label">Patch 3.2 / 3.3</span><span class="g-meta">Lv 60 · ilvl 200 / 205</span><span class="g-detail">Sohr Khai, The Final Steps of Faith (Nidhogg)</span></li>
+      <li><span class="g-label">Patch 3.4</span><span class="g-meta">Lv 60 · ilvl 210</span><span class="g-detail">Xelphatol</span></li>
+      <li><span class="g-label">Patch 3.5 / 3.56</span><span class="g-meta">Lv 60 · ilvl 230</span><span class="g-detail">Baelsar's Wall (The Griffin)</span></li>
+      <li class="is-lock"><span class="g-label">Your lock</span><span class="g-meta">ilvl 270</span><span class="g-detail">Augmented Shire from Hismena and Bertana in Idyllshire (<span class="coord">X:5.7 Y:5.2</span>)</span></li>
+    </ul>
+    <div class="lockline"><span class="lbl">The gate</span><p>Before you cross Baelsar's Wall into Gyr Abania: full ilvl 270 Augmented Shire, flight in all six zones, the Dragonsong War, Scholasticate, Further Hildibrand and Palace of the Dead floor 100 stories finished, and a Level 60 crafter plus gatherer with the Moogle restoration and Zhloe's Custom Deliveries done.</p></div>
+    <p>Base 3.0 runs 50–60 and the patches are all 60; stay at 60 until every mandatory item is ticked. Your ilvl 130 Ironworks gear outclasses everything up to <em>The Aery</em> (Lv 55, drops ilvl 136). If the main job reaches 62–63 during 3.x, unlock a second job — Dark Knight, Machinist and Astrologian all start at Level 30 in Ishgard — so quest XP is not wasted against the Level 70 trial ceiling later.</p>
+  </div>
+</section>
+
+  <div class="toolbar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#d8c79a" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="#d8c79a" stroke-width="2" stroke-linecap="round"/></svg>
+      <input class="search-input" type="search" placeholder="Find a quest, NPC or place…" aria-label="Search this chapter" autocomplete="off">
+      <button class="clear" type="button" aria-label="Clear search">&times;</button>
+    </div>
+    <div class="filters">
+      <button class="chip-btn" type="button" data-fk="all" aria-pressed="true">All</button>
+      <button class="chip-btn" type="button" data-fk="mandatory" aria-pressed="false">Mandatory</button>
+      <button class="chip-btn" type="button" data-fk="optional" aria-pressed="false">Optional</button>
+      <button class="chip-btn" type="button" data-fk="excluded" aria-pressed="false">Skipped</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button class="chip-btn" type="button" data-left aria-pressed="false">What's left</button>
+      <button class="chip-btn" type="button" data-fa="solo" aria-pressed="false">Solo</button>
+      <button class="chip-btn" type="button" data-fa="group" aria-pressed="false">Needs players</button>
+    </div>
+  </div>
+
+  <section class="section" data-kind="mandatory">
+  <div class="sec"><h2>Mandatory</h2><span class="count" data-sec="mandatory">0 / 10 done</span></div>
+  
+  <div class="items">
+<article class="item" data-id="hw-job" data-kind="mandatory" data-access="solo" data-search="level 50–60 combat job quests a new core rotational skill every two levels, each wrapped in a five-quest arc that peaks at 60. lv 50–60 ilvl 115–210 ~1.5h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Level 50–60 Combat Job Quests done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Level 50–60 Combat Job Quests<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 50–60</span><span class="chip">ilvl 115–210</span><span class="chip">~1.5h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">A new core rotational skill every two levels, each wrapped in a five-quest arc that peaks at 60.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    
+    <div class="note-wrap">
+      <label for="n-hw-job">Note</label>
+      <textarea id="n-hw-job" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="hw-flight" data-kind="mandatory" data-access="solo" data-search="aether currents &amp; flight in all six zones field currents plus five blue quests per zone — six zones of flying. coerthas western highlands, the dravanian forelands, the churning mists, the sea of clouds, the dravanian hinterlands and azys lla. use the aether compass to find the currents. for all the nights to come needs one run of the dusk vigil, which has full duty support. lv 50–60 no ilvl ~1.5h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Aether Currents &amp; Flight in All Six Zones done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Aether Currents &amp; Flight in All Six Zones<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 50–60</span><span class="chip">no ilvl</span><span class="chip">~1.5h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Field currents plus five blue quests per zone — six zones of flying.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Coerthas Western Highlands, The Dravanian Forelands, The Churning Mists, The Sea of Clouds, The Dravanian Hinterlands and Azys Lla. Use the Aether Compass to find the currents. <em>For All the Nights to Come</em> needs one run of <em>The Dusk Vigil</em>, which has full Duty Support.</p>
+    <div class="note-wrap">
+      <label for="n-hw-flight">Note</label>
+      <textarea id="n-hw-flight" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="hw-tales" data-kind="mandatory" data-access="solo" data-search="tales of the dragonsong war haurchefant's memorial journey across ishgard and eorzea, and the &quot;haurchefant&quot; emote. five quests, starting at the paths we walk (house fortemps manservant inside fortemps manor, the pillars x:6.0 y:6.0, after the 3.3 msq litany of peace) and ending at the burdens we bear. lv 60 no ilvl ~1h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Tales of the Dragonsong War done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Tales of the Dragonsong War<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 60</span><span class="chip">no ilvl</span><span class="chip">~1h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Haurchefant's memorial journey across Ishgard and Eorzea, and the &quot;Haurchefant&quot; emote.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Five quests, starting at <em>The Paths We Walk</em> (House Fortemps Manservant inside Fortemps Manor, The Pillars <span class="coord">X:6.0 Y:6.0</span>, after the 3.3 MSQ <em>Litany of Peace</em>) and ending at <em>The Burdens We Bear</em>.</p>
+    <div class="note-wrap">
+      <label for="n-hw-tales">Note</label>
+      <textarea id="n-hw-tales" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="hw-scholasticate" data-kind="mandatory" data-access="solo" data-search="saint endalim's scholasticate briardien investigates corruption and class warfare among ishgard's young clergy. awards the scholasticate coat. starts with keeping the ledger (mathye, the pillars x:6.3 y:9.4) and continues at level 60 with contradicting convictions, which needs arr hildibrand's her last vow. lv 56–60 no ilvl ~2h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Saint Endalim's Scholasticate done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Saint Endalim's Scholasticate<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 56–60</span><span class="chip">no ilvl</span><span class="chip">~2h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Briardien investigates corruption and class warfare among Ishgard's young clergy. Awards the Scholasticate Coat.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Starts with <em>Keeping the Ledger</em> (Mathye, The Pillars <span class="coord">X:6.3 Y:9.4</span>) and continues at Level 60 with <em>Contradicting Convictions</em>, which needs ARR Hildibrand's <em>Her Last Vow</em>.</p>
+    <div class="note-wrap">
+      <label for="n-hw-scholasticate">Note</label>
+      <textarea id="n-hw-scholasticate" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="hw-hildibrand" data-kind="mandatory" data-access="solo" data-search="further hildibrand adventures a clockwork mammet cold case in ishgard — and unlike arr, zero instanced group trials. starts with the measure of a mammet (nashu mhakaracca, the pillars x:5.9 y:9.9) and runs to if i could turn back time. lv 60 no ilvl ~1.5h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Further Hildibrand Adventures done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Further Hildibrand Adventures<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 60</span><span class="chip">no ilvl</span><span class="chip">~1.5h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">A clockwork mammet cold case in Ishgard — and unlike ARR, zero instanced group trials.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Starts with <em>The Measure of a Mammet</em> (Nashu Mhakaracca, The Pillars <span class="coord">X:5.9 Y:9.9</span>) and runs to <em>If I Could Turn Back Time</em>.</p>
+    <div class="note-wrap">
+      <label for="n-hw-hildibrand">Note</label>
+      <textarea id="n-hw-hildibrand" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="hw-potd" data-kind="mandatory" data-access="solo" data-search="palace of the dead: floors 51–100 &amp; dead but not gone down to the floor 100 boss, then edda's final peaceful sendoff. continue your fixed solo save from floor 51 to nybeth obdilord, then complete dead but not gone (wood wailer expeditionary, south shroud x:17.8 y:20.8). build aetherpool to about 60/60 on the way. lv 60 internal no ilvl ~2.5h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Palace of the Dead: Floors 51–100 &amp; Dead but Not Gone done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Palace of the Dead: Floors 51–100 &amp; <em>Dead but Not Gone</em><span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 60 internal</span><span class="chip">no ilvl</span><span class="chip">~2.5h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Down to the floor 100 boss, then Edda's final peaceful sendoff.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Continue your fixed solo save from floor 51 to Nybeth Obdilord, then complete <em>Dead but Not Gone</em> (Wood Wailer Expeditionary, South Shroud <span class="coord">X:17.8 Y:20.8</span>). Build Aetherpool to about 60/60 on the way.</p>
+    <div class="note-wrap">
+      <label for="n-hw-potd">Note</label>
+      <textarea id="n-hw-potd" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="hw-squadron3" data-kind="mandatory" data-access="solo" data-search="adventurer squadron rank 3 &amp; first lieutenant five command missions with your own recruits, then the flagged mission that promotes you. take three gc recruits into five command mission dungeons, then clear flagged mission: crystal recovery (lv 40). rank 3 unlocks promotion to first lieutenant and the top-tier gc seal vendor. lv 47–60 no ilvl ~2.5h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Adventurer Squadron Rank 3 &amp; First Lieutenant done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Adventurer Squadron Rank 3 &amp; First Lieutenant<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 47–60</span><span class="chip">no ilvl</span><span class="chip">~2.5h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Five Command Missions with your own recruits, then the Flagged Mission that promotes you.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Take three GC recruits into five Command Mission dungeons, then clear <strong>Flagged Mission: Crystal Recovery</strong> (Lv 40). Rank 3 unlocks promotion to First Lieutenant and the top-tier GC seal vendor.</p>
+    <div class="note-wrap">
+      <label for="n-hw-squadron3">Note</label>
+      <textarea id="n-hw-squadron3" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="hw-crafting" data-kind="mandatory" data-access="solo" data-search="crafter &amp; gatherer to 60 + zhloe's custom deliveries collectables, the scrip exchange, and six weekly deliveries that rain crafter and gatherer xp. inscrutable tastes (morgayne, foundation x:10.1 y:10.4) unlocks collectables; go west, craftsman (lydirlona, mor dhona x:22.3 y:6.8) opens the idyllshire scrip exchange; arms wide open (geimlona, idyllshire x:5.8 y:7.0) starts zhloe's orphanage story. six deliveries per reset, two or three resets to max satisfaction, and white and purple scrips buy effortless ilvl 200 gear. lv 50–60 no ilvl ~2.5h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Crafter &amp; Gatherer to 60 + Zhloe's Custom Deliveries done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Crafter &amp; Gatherer to 60 + Zhloe's Custom Deliveries<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 50–60</span><span class="chip">no ilvl</span><span class="chip">~2.5h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Collectables, the scrip exchange, and six weekly deliveries that rain crafter and gatherer XP.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p><em>Inscrutable Tastes</em> (Morgayne, Foundation <span class="coord">X:10.1 Y:10.4</span>) unlocks Collectables; <em>Go West, Craftsman</em> (Lydirlona, Mor Dhona <span class="coord">X:22.3 Y:6.8</span>) opens the Idyllshire scrip exchange; <em>Arms Wide Open</em> (Geimlona, Idyllshire <span class="coord">X:5.8 Y:7.0</span>) starts Zhloe's orphanage story. Six deliveries per reset, two or three resets to max satisfaction, and White and Purple Scrips buy effortless ilvl 200 gear.</p>
+    <div class="note-wrap">
+      <label for="n-hw-crafting">Note</label>
+      <textarea id="n-hw-crafting" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="hw-moogles" data-kind="mandatory" data-access="solo" data-search="moogle crafting society (rebuilding bahrr lehs) rebuild the dragon-man plaza with tarresson, and earn the moogle dance. the prerequisite chain runs a pebble for your thoughts → protecting the pom → into the mists → laying the first brick before tricks and stones (seething stonemason, the churning mists x:27.0 y:34.0). about 12–15 days at 10 minutes a day; counts as done at rank 8 bloodsworn. lv 50–60 no ilvl ~3.5h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Moogle Crafting Society (Rebuilding Bahrr Lehs) done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Moogle Crafting Society (Rebuilding Bahrr Lehs)<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 50–60</span><span class="chip">no ilvl</span><span class="chip">~3.5h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Rebuild the Dragon-Man plaza with Tarresson, and earn the Moogle Dance.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>The prerequisite chain runs <em>A Pebble for Your Thoughts</em> &#8594; <em>Protecting the Pom</em> &#8594; <em>Into the Mists</em> &#8594; <em>Laying the First Brick</em> before <em>Tricks and Stones</em> (Seething Stonemason, The Churning Mists <span class="coord">X:27.0 Y:34.0</span>). About 12–15 days at 10 minutes a day; counts as done at Rank 8 Bloodsworn.</p>
+    <div class="note-wrap">
+      <label for="n-hw-moogles">Note</label>
+      <textarea id="n-hw-moogles" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="hw-shire" data-kind="mandatory" data-access="solo" data-search="full augmented shire set (ilvl 270) the gear lock. about 4,075 poetics, and the stats to solo arr's hard dungeons and extremes. weapon, armour and accessories from hismena and bertana in idyllshire (x:5.7 y:5.2). it outgears the first half of stormblood, up to bardam's mettle at level 65. lv 60 ilvl 270 ~1h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Full Augmented Shire Set (ilvl 270) done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Full Augmented Shire Set (ilvl 270)<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 60</span><span class="chip">ilvl 270</span><span class="chip">~1h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">The gear lock. About 4,075 Poetics, and the stats to solo ARR's Hard dungeons and Extremes.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Weapon, armour and accessories from Hismena and Bertana in Idyllshire (<span class="coord">X:5.7 Y:5.2</span>). It outgears the first half of Stormblood, up to <em>Bardam's Mettle</em> at Level 65.</p>
+    <div class="note-wrap">
+      <label for="n-hw-shire">Note</label>
+      <textarea id="n-hw-shire" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+  <section class="section" data-kind="optional">
+  <div class="sec"><h2>Optional</h2><span class="count" data-sec="optional">0 / 9 done</span></div>
+  
+  <div class="items">
+<article class="item" data-id="hw-alexander" data-kind="optional" data-access="queue" data-search="alexander normal (gordias, midas, the creator) a brilliant time-loop story inside a mechanical primal that explains how the crystal exarch's spire reaches the first. starts with disarmed (slowfix, idyllshire x:7.5 y:6.5): mide, roundrox, biggs and wedge across 12 turns. queue through normal raid roulette, or wait for level 70 in ilvl 400 and solo every turn unsynced — a1n to a12n all fall to a tank, healer or red mage. lv 60 ilvl 170/200/230 ~3h queue">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Alexander Normal (Gordias, Midas, The Creator) done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 1 · Raids</span>Alexander Normal (Gordias, Midas, The Creator)<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 60</span><span class="chip">ilvl 170/200/230</span><span class="chip">~3h</span><span class="chip" data-a="queue">Needs players</span></span>
+      <span class="gist">A brilliant time-loop story inside a mechanical primal that explains how the Crystal Exarch's spire reaches the First.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Starts with <em>Disarmed</em> (Slowfix, Idyllshire <span class="coord">X:7.5 Y:6.5</span>): Mide, Roundrox, Biggs and Wedge across 12 turns. Queue through Normal Raid Roulette, or wait for Level 70 in ilvl 400 and solo every turn unsynced — A1N to A12N all fall to a tank, healer or Red Mage.</p>
+    <div class="note-wrap">
+      <label for="n-hw-alexander">Note</label>
+      <textarea id="n-hw-alexander" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="hw-triads" data-kind="optional" data-access="queue" data-search="the warring triad sephirot, sophia and zurvan, and the introduction of unukalhai. starts with gods of eld (torsefers, the pillars x:11.7 y:11.5). unukalhai is a survivor of the thirteenth, tying into later void and role-quest storylines, and regula van hydrus appears in azys lla. all story and solo-duty steps can be done alone; the three 8-player trials (containment bay s1t7, p1t6, z1t9) can be queued or soloed unsynced at level 70 in ilvl 400. lv 60 ilvl 190/220/235 ~2h queue">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark The Warring Triad done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 2 · Trials</span>The Warring Triad<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 60</span><span class="chip">ilvl 190/220/235</span><span class="chip">~2h</span><span class="chip" data-a="queue">Needs players</span></span>
+      <span class="gist">Sephirot, Sophia and Zurvan, and the introduction of Unukalhai.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Starts with <em>Gods of Eld</em> (Torsefers, The Pillars <span class="coord">X:11.7 Y:11.5</span>). Unukalhai is a survivor of the Thirteenth, tying into later Void and role-quest storylines, and Regula van Hydrus appears in Azys Lla. All story and solo-duty steps can be done alone; the three 8-player trials (Containment Bay S1T7, P1T6, Z1T9) can be queued or soloed unsynced at Level 70 in ilvl 400.</p>
+    <div class="note-wrap">
+      <label for="n-hw-triads">Note</label>
+      <textarea id="n-hw-triads" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="hw-mhach" data-kind="optional" data-access="queue" data-search="shadow of mhach trilogy leofard and cait sith across the void ark, the weeping city of mhach and dun scaith. starts with sky pirates (unquiet trader, the pillars x:14.2 y:10.7; needs flying in the sea of clouds). completes the war of the magi lore arc of the fifth astral era. this one cannot be soloed unsynced: alliance raids need three parties even in unrestricted party. lv 60 ilvl 175/205/235 ~2.5h queue">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Shadow of Mhach Trilogy done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 3 · Alliance Raids</span>Shadow of Mhach Trilogy<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 60</span><span class="chip">ilvl 175/205/235</span><span class="chip">~2.5h</span><span class="chip" data-a="queue">Needs players</span></span>
+      <span class="gist">Leofard and Cait Sith across the Void Ark, the Weeping City of Mhach and Dun Scaith.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Starts with <em>Sky Pirates</em> (Unquiet Trader, The Pillars <span class="coord">X:14.2 Y:10.7</span>; needs flying in the Sea of Clouds). Completes the War of the Magi lore arc of the Fifth Astral Era. This one cannot be soloed unsynced: alliance raids need three parties even in Unrestricted Party.</p>
+    <div class="note-wrap">
+      <label for="n-hw-mhach">Note</label>
+      <textarea id="n-hw-mhach" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="hw-harddungeons" data-kind="optional" data-access="queue" data-search="gubal library (hard) &amp; amdapor (hard) two sharlayan and white mage lore dungeons, ten minutes each once you can solo them. unlocked by let me gubal that for you (midnight dew, idyllshire x:5.5 y:6.6) and one more night in amdapor (e-sumi-yan, old gridania x:6.0 y:10.6). no duty support and too high for level 60 squadrons, so it is solo unsynced at level 70 in ilvl 400. lv 60 ilvl 180–210 ~30m queue">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Gubal Library (Hard) &amp; Amdapor (Hard) done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 4 · Dungeons</span>Gubal Library (Hard) &amp; Amdapor (Hard)<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 60</span><span class="chip">ilvl 180–210</span><span class="chip">~30m</span><span class="chip" data-a="queue">Needs players</span></span>
+      <span class="gist">Two Sharlayan and White Mage lore dungeons, ten minutes each once you can solo them.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Unlocked by <em>Let Me Gubal That for You</em> (Midnight Dew, Idyllshire <span class="coord">X:5.5 Y:6.6</span>) and <em>One More Night in Amdapor</em> (E-Sumi-Yan, Old Gridania <span class="coord">X:6.0 Y:10.6</span>). No Duty Support and too high for Level 60 Squadrons, so it is solo unsynced at Level 70 in ilvl 400.</p>
+    <div class="note-wrap">
+      <label for="n-hw-harddungeons">Note</label>
+      <textarea id="n-hw-harddungeons" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="hw-command" data-kind="optional" data-access="solo" data-search="command-mission dungeons (fractal continuum, pharos sirius hard) the only level 60 pair you can run entirely with your own squadron bots. unlocked by do it for gilly (notrelchamps, the pillars x:14.8 y:12.2) and things are getting sirius (trachraet, limsa upper decks x:12.7 y:12.8). the fractal continuum is an allagan museum of chimeric experiments in azys lla and ties straight into allagan lore. lv 60 ilvl 145/170 ~45m solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Command-Mission Dungeons (Fractal Continuum, Pharos Sirius Hard) done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 5 · Dungeons</span>Command-Mission Dungeons (Fractal Continuum, Pharos Sirius Hard)<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 60</span><span class="chip">ilvl 145/170</span><span class="chip">~45m</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">The only Level 60 pair you can run entirely with your own Squadron bots.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Unlocked by <em>Do It for Gilly</em> (Notrelchamps, The Pillars <span class="coord">X:14.8 Y:12.2</span>) and <em>Things Are Getting Sirius</em> (Trachraet, Limsa Upper Decks <span class="coord">X:12.7 Y:12.8</span>). The Fractal Continuum is an Allagan museum of chimeric experiments in Azys Lla and ties straight into Allagan lore.</p>
+    <div class="note-wrap">
+      <label for="n-hw-command">Note</label>
+      <textarea id="n-hw-command" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="hw-jobs" data-kind="optional" data-access="solo" data-search="dark knight, astrologian &amp; machinist three jobs unlock in ishgard at level 30. dark knight 30–50 is the best character study in the game. our end (the pillars x:13.2 y:8.8) for dark knight, stairway to the heavens (x:15.2 y:10.0) for astrologian, savior of skysteel (foundation x:8.1 y:10.1) for machinist. natsuko ishikawa's dark knight questline is widely held to be the finest psychological portrait of the warrior of light. lv 30 start no ilvl ~3h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Dark Knight, Astrologian &amp; Machinist done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 6 · Jobs</span>Dark Knight, Astrologian &amp; Machinist<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 30 start</span><span class="chip">no ilvl</span><span class="chip">~3h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Three jobs unlock in Ishgard at Level 30. Dark Knight 30–50 is the best character study in the game.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p><em>Our End</em> (The Pillars <span class="coord">X:13.2 Y:8.8</span>) for Dark Knight, <em>Stairway to the Heavens</em> (<span class="coord">X:15.2 Y:10.0</span>) for Astrologian, <em>Savior of Skysteel</em> (Foundation <span class="coord">X:8.1 Y:10.1</span>) for Machinist. Natsuko Ishikawa's Dark Knight questline is widely held to be the finest psychological portrait of the Warrior of Light.</p>
+    <div class="note-wrap">
+      <label for="n-hw-jobs">Note</label>
+      <textarea id="n-hw-jobs" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="hw-anima" data-kind="optional" data-access="mixed" data-search="anima weapons a poetics and grand company seal dump with some of the best glowing glamours in the game. starts with an unexpected proposal (rowena, idyllshire x:5.7 y:5.5). buy a piece whenever poetics cap at 2,000 and the relic builds itself in the background. fully soloable at level 70, where the level 60 dungeon step can be run unsynced. lv 60 ilvl 170–275 ~8–12h mixed">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Anima Weapons done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 7 · Relic</span>Anima Weapons<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 60</span><span class="chip">ilvl 170–275</span><span class="chip">~8–12h</span><span class="chip" data-a="mixed">Mixed</span></span>
+      <span class="gist">A Poetics and Grand Company seal dump with some of the best glowing glamours in the game.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Starts with <em>An Unexpected Proposal</em> (Rowena, Idyllshire <span class="coord">X:5.7 Y:5.5</span>). Buy a piece whenever Poetics cap at 2,000 and the relic builds itself in the background. Fully soloable at Level 70, where the Level 60 dungeon step can be run unsynced.</p>
+    <div class="note-wrap">
+      <label for="n-hw-anima">Note</label>
+      <textarea id="n-hw-anima" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="hw-tribes" data-kind="optional" data-access="solo" data-search="vath &amp; vanu vanu faster and better written than the arr tribes, with the sundrop dance and two mounts. monster of either might (eschiva, the dravanian forelands x:24.2 y:19.6) for the vath; three beaks to the wind (sonu vanu, the sea of clouds x:11.7 y:14.8) for the vanu vanu. about 15–18 days per tribe at 10 minutes a day; awards the kongamato and sanuwa mounts. lv 50–60 no ilvl ~4h each solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Vath &amp; Vanu Vanu done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 8 · Beast Tribes</span>Vath &amp; Vanu Vanu<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 50–60</span><span class="chip">no ilvl</span><span class="chip">~4h each</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Faster and better written than the ARR tribes, with the Sundrop Dance and two mounts.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p><em>Monster of Either Might</em> (Eschiva, The Dravanian Forelands <span class="coord">X:24.2 Y:19.6</span>) for the Vath; <em>Three Beaks to the Wind</em> (Sonu Vanu, The Sea of Clouds <span class="coord">X:11.7 Y:14.8</span>) for the Vanu Vanu. About 15–18 days per tribe at 10 minutes a day; awards the Kongamato and Sanuwa mounts.</p>
+    <div class="note-wrap">
+      <label for="n-hw-tribes">Note</label>
+      <textarea id="n-hw-tribes" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="hw-sightseeing" data-kind="optional" data-access="solo" data-search="heavensward sightseeing log glowing blue orbs instead of arr's invisible weather-gated riddles — no time or weather requirements. unlocked by sights of the north (unseasoned adventurer, tailfeather x:32.6 y:23.4). award lore entries and xp as you fly. lv 50–60 no ilvl ~1h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Heavensward Sightseeing Log done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 9 · Cosmetics</span>Heavensward Sightseeing Log<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 50–60</span><span class="chip">no ilvl</span><span class="chip">~1h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Glowing blue orbs instead of ARR's invisible weather-gated riddles — no time or weather requirements.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Unlocked by <em>Sights of the North</em> (Unseasoned Adventurer, Tailfeather <span class="coord">X:32.6 Y:23.4</span>). Award lore entries and XP as you fly.</p>
+    <div class="note-wrap">
+      <label for="n-hw-sightseeing">Note</label>
+      <textarea id="n-hw-sightseeing" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+  <section class="section" data-kind="excluded">
+  <div class="sec"><h2>Deliberately skipped</h2><span class="count" data-sec="excluded">0 / 4 done</span></div>
+  
+  <div class="items">
+<article class="item" data-id="hw-x-diadem" data-kind="excluded" data-access="none" data-search="the diadem (combat version) the original 3.1 / 3.55 combat exploratory mission was removed from the game and rebuilt as a gathering zone for the level 80 ishgardian restoration. it no longer exists to complete.">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark The Diadem (combat version) done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">The Diadem (combat version)<span class="note-dot"></span></span>
+      <span class="chips"></span>
+      <span class="gist">The original 3.1 / 3.55 combat exploratory mission was removed from the game and rebuilt as a gathering zone for the Level 80 Ishgardian Restoration. It no longer exists to complete.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    
+    <div class="note-wrap">
+      <label for="n-hw-x-diadem">Note</label>
+      <textarea id="n-hw-x-diadem" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="hw-x-savage" data-kind="excluded" data-access="none" data-search="alexander (savage) at level 60 tuned for coordinated eight-player raiders, and several mechanics cannot be soloed even unsynced at 70 — a4s nisi and pentacles, a8s brute justice's gavel.">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Alexander (Savage) at Level 60 done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Alexander (Savage) at Level 60<span class="note-dot"></span></span>
+      <span class="chips"></span>
+      <span class="gist">Tuned for coordinated eight-player raiders, and several mechanics cannot be soloed even unsynced at 70 — A4S Nisi and pentacles, A8S Brute Justice's gavel.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    
+    <div class="note-wrap">
+      <label for="n-hw-x-savage">Note</label>
+      <textarea id="n-hw-x-savage" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="hw-x-tripletriad" data-kind="excluded" data-access="none" data-search="triple triad 100% card and mount grind fun in small doses, but dozens of cards sit behind low-drop-rate multiplayer trials and time-gated tournaments.">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Triple Triad 100% card and mount grind done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Triple Triad 100% card and mount grind<span class="note-dot"></span></span>
+      <span class="chips"></span>
+      <span class="gist">Fun in small doses, but dozens of cards sit behind low-drop-rate multiplayer trials and time-gated tournaments.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    
+    <div class="note-wrap">
+      <label for="n-hw-x-tripletriad">Note</label>
+      <textarea id="n-hw-x-tripletriad" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="hw-x-verminion" data-kind="excluded" data-access="none" data-search="lord of verminion tournaments an isolated rts minigame in the gold saucer with no story or progression tie-in.">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Lord of Verminion tournaments done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Lord of Verminion tournaments<span class="note-dot"></span></span>
+      <span class="chips"></span>
+      <span class="gist">An isolated RTS minigame in the Gold Saucer with no story or progression tie-in.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    
+    <div class="note-wrap">
+      <label for="n-hw-x-verminion">Note</label>
+      <textarea id="n-hw-x-verminion" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+
+  <section class="window">
+  <header><h3>Enforced</h3><span class="sub">what actually stops you</span></header>
+  <div class="body"><ul class="enf">
+      <li data-who="game"><span class="lbl">By the game</span><p>all 3.0–3.56 Main Scenario quests (<em>Coming to Ishgard</em> through <em>The Far Edge of Fate</em>), including nine MSQ dungeons — all nine with full NPC Duty Support featuring Alphinaud, Estinien, Ysayle, Haurchefant, Y'shtola, Thancred and Aymeric — and four 8-player trials (Ravana Hard, Bismarck Hard, The Singularity Reactor, The Final Steps of Faith).</p></li>
+      <li data-who="lock"><span class="lbl">By your lock</span><p>the two emotional epilogues that finish the Dragonsong story (Tales of the Dragonsong War, Saint Endalim's Scholasticate), Palace of the Dead floor 100, Further Hildibrand, Squadron Rank 3, Level 60 crafter and gatherer with the Moogle society and Zhloe's Custom Deliveries, flight in all six zones, and full ilvl 270 Augmented Shire.</p></li>
+  </ul></div>
+</section>
+
+  <div class="empty">Nothing matches that filter.</div>
+
+  <div class="footer-actions">
+    <button class="btn danger" type="button" data-reset="hw">Reset chapter</button>
+    <span class="spacer"></span>
+    <span style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)">Saved on this device</span>
+  </div>
+</section>
+<section class="page" data-page="sb" role="tabpanel" style="--accent:#d8735e;--accent-dim:#6d3329;--art-pos:center 52%">
+  <div class="banner" style="--art:url('assets/sb.webp')">
+    <div class="banner-in">
+      <div class="banner-no">Chapter III · Patches 4.0 – 4.56</div>
+      <h2>Stormblood</h2>
+      <div class="rule"></div>
+      <div class="banner-meta">Level <b>60–70</b><span class="dot">·</span>Lock <b>ilvl 400</b></div>
+    </div>
+  </div>
+
+  <div class="meter">
+    <div class="m-lock">
+      <div class="m-label">Mandatory <span data-n="mandatory">0/0</span></div>
+      <div class="m-bar"><i data-bar="mandatory"></i></div>
+    </div>
+    <div class="m-opt">
+      <div class="m-label">Optional <span data-n="optional">0/0</span></div>
+      <div class="m-bar"><i data-bar="optional"></i></div>
+    </div>
+    <div class="m-skip">
+      <div class="m-label">Skipped <span data-n="excluded">0/0</span></div>
+      <div class="m-bar"><i data-bar="excluded"></i></div>
+    </div>
+  </div>
+
+  <section class="window">
+  <header><h3>Gates</h3><span class="sub">Level 60–70 · lock ilvl 400</span></header>
+  <div class="body">
+    <ul class="gates">
+      <li><span class="g-label">Entry (4.0 start)</span><span class="g-meta">Lv 61 · ilvl 240</span><span class="g-detail">The Sirensong Sea</span></li>
+      <li><span class="g-label">Base 4.0 finale</span><span class="g-meta">Lv 70 · ilvl 280</span><span class="g-detail">Ala Mhigo, The Royal Menagerie (Shinryu)</span></li>
+      <li><span class="g-label">Patch 4.1</span><span class="g-meta">Lv 70 · ilvl 300</span><span class="g-detail">The Drowned City of Skalla</span></li>
+      <li><span class="g-label">Patch 4.3</span><span class="g-meta">Lv 70 · ilvl 335</span><span class="g-detail">Castrum Fluminis (Tsukuyomi)</span></li>
+      <li><span class="g-label">Patch 4.4</span><span class="g-meta">Lv 70 · ilvl 340</span><span class="g-detail">The Burn</span></li>
+      <li><span class="g-label">Patch 4.5 / 4.56</span><span class="g-meta">Lv 70 · ilvl 360</span><span class="g-detail">The Ghimlyt Dark</span></li>
+      <li class="is-lock"><span class="g-label">Your lock</span><span class="g-meta">ilvl 400</span><span class="g-detail">Augmented Scaevan from Enna and Eschina in Rhalgr's Reach (<span class="coord">X:13.8 Y:11.6</span>)</span></li>
+    </ul>
+    <div class="lockline"><span class="lbl">The gate</span><p>Before you call the free trial finished, or buy Shadowbringers: full ilvl 400 Augmented Scaevan, flight in all six zones, Doman Enclave Reconstruction, Heaven-on-High floor 30, Shisui of the Violet Tides and Even Further Hildibrand cleared, and a Level 70 crafter plus gatherer with the Namazu festival and all three Stormblood Custom Deliveries done.</p></div>
+    <p>Level 70 is the free trial hard cap. Once the main job hits it, further quest XP on that job evaporates; run the 4.1–4.56 patch quests or daily roulettes on a second combat job — Red Mage or Samurai, both unlocked at Level 50 in Ul'dah — while keeping the main job ready for the ilvl 335–360 gates. The Level 70 job quest also awards an <strong>ilvl 290 Artifact coffer</strong> that clears the 4.0 finale gate for free.</p>
+  </div>
+</section>
+
+  <div class="toolbar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#d8c79a" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="#d8c79a" stroke-width="2" stroke-linecap="round"/></svg>
+      <input class="search-input" type="search" placeholder="Find a quest, NPC or place…" aria-label="Search this chapter" autocomplete="off">
+      <button class="clear" type="button" aria-label="Clear search">&times;</button>
+    </div>
+    <div class="filters">
+      <button class="chip-btn" type="button" data-fk="all" aria-pressed="true">All</button>
+      <button class="chip-btn" type="button" data-fk="mandatory" aria-pressed="false">Mandatory</button>
+      <button class="chip-btn" type="button" data-fk="optional" aria-pressed="false">Optional</button>
+      <button class="chip-btn" type="button" data-fk="excluded" aria-pressed="false">Skipped</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button class="chip-btn" type="button" data-left aria-pressed="false">What's left</button>
+      <button class="chip-btn" type="button" data-fa="solo" aria-pressed="false">Solo</button>
+      <button class="chip-btn" type="button" data-fa="group" aria-pressed="false">Needs players</button>
+    </div>
+  </div>
+
+  <section class="section" data-kind="mandatory">
+  <div class="sec"><h2>Mandatory</h2><span class="count" data-sec="mandatory">0 / 10 done</span></div>
+  
+  <div class="items">
+<article class="item" data-id="sb-job" data-kind="mandatory" data-access="solo" data-search="level 60–70 job quests &amp; ilvl 290 coffer the end of your class's individual story, its capstone level 70 skill, and a free ilvl 290 weapon and armour coffer. do it before the ala mhigo and shinryu finale. shadowbringers switches from job quests to role quests, so this is the last of its kind. lv 60–70 ilvl 240–290 ~1.5h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Level 60–70 Job Quests &amp; ilvl 290 Coffer done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Level 60–70 Job Quests &amp; ilvl 290 Coffer<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 60–70</span><span class="chip">ilvl 240–290</span><span class="chip">~1.5h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">The end of your class's individual story, its capstone Level 70 skill, and a free ilvl 290 weapon and armour coffer.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Do it before the <em>Ala Mhigo</em> and <em>Shinryu</em> finale. Shadowbringers switches from job quests to role quests, so this is the last of its kind.</p>
+    <div class="note-wrap">
+      <label for="n-sb-job">Note</label>
+      <textarea id="n-sb-job" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="sb-flight" data-kind="mandatory" data-access="solo" data-search="aether currents &amp; flight in all six zones field currents and five blue quests per zone across the whole stormblood map. the fringes, the peaks, the ruby sea, yanxia, the azim steppe and the lochs. diving unlocks automatically during the level 63 ruby sea msq. lv 60–70 no ilvl ~1.5h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Aether Currents &amp; Flight in All Six Zones done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Aether Currents &amp; Flight in All Six Zones<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 60–70</span><span class="chip">no ilvl</span><span class="chip">~1.5h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Field currents and five blue quests per zone across the whole Stormblood map.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>The Fringes, The Peaks, The Ruby Sea, Yanxia, The Azim Steppe and The Lochs. Diving unlocks automatically during the Level 63 Ruby Sea MSQ.</p>
+    <div class="note-wrap">
+      <label for="n-sb-flight">Note</label>
+      <textarea id="n-sb-flight" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="sb-shisui" data-kind="mandatory" data-access="solo" data-search="shisui of the violet tides an underwater ruby princess palace with npc duty support — and a hard gate on kurenai's custom deliveries. unlocked by the palace of lost souls (kurenai, the ruby sea x:20.3 y:20.1). awards a ruby sea aether current. lv 63 ilvl 245 ~30m solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Shisui of the Violet Tides done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Shisui of the Violet Tides<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 63</span><span class="chip">ilvl 245</span><span class="chip">~30m</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">An underwater Ruby Princess palace with NPC Duty Support — and a hard gate on Kurenai's Custom Deliveries.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Unlocked by <em>The Palace of Lost Souls</em> (Kurenai, The Ruby Sea <span class="coord">X:20.3 Y:20.1</span>). Awards a Ruby Sea Aether Current.</p>
+    <div class="note-wrap">
+      <label for="n-sb-shisui">Note</label>
+      <textarea id="n-sb-shisui" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="sb-doma" data-kind="mandatory" data-access="solo" data-search="doman enclave reconstruction fund the visual rebuilding of war-torn doma, and collect 40,000 gil a week for doing it. available after the 4.2 msq elation and trepidation, through the doman adventurers' guild children (short arms of the law) and precious reclamation (kozakura, doman enclave x:7.2 y:7.4). donate vendor trash and allagan silver pieces at up to 200% vendor value: a schoolhouse, gardens, a market. six to eight weekly resets at five minutes each. lv 70 no ilvl ~1.5h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Doman Enclave Reconstruction done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Doman Enclave Reconstruction<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 70</span><span class="chip">no ilvl</span><span class="chip">~1.5h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Fund the visual rebuilding of war-torn Doma, and collect 40,000 gil a week for doing it.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Available after the 4.2 MSQ <em>Elation and Trepidation</em>, through the Doman Adventurers' Guild children (<em>Short Arms of the Law</em>) and <em>Precious Reclamation</em> (Kozakura, Doman Enclave <span class="coord">X:7.2 Y:7.4</span>). Donate vendor trash and Allagan silver pieces at up to 200% vendor value: a schoolhouse, gardens, a market. Six to eight weekly resets at five minutes each.</p>
+    <div class="note-wrap">
+      <label for="n-sb-doma">Note</label>
+      <textarea id="n-sb-doma" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="sb-hoh" data-kind="mandatory" data-access="solo" data-search="heaven-on-high: floors 1–30 stormblood's 30-floor roguelite tower, half the length of palace of the dead. unlocked by knocking on heaven's door (hamakaze, the ruby sea x:6.2 y:11.7; needs the level 63 msq tide goes in, imperials go out and palace of the dead floor 50). ends at the floor 30 boss hiruko, then the epilogue on the shoulders of giants. enter with a fixed party while alone. lv 61 no ilvl ~2.5h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Heaven-on-High: Floors 1–30 done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Heaven-on-High: Floors 1–30<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 61</span><span class="chip">no ilvl</span><span class="chip">~2.5h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Stormblood's 30-floor roguelite tower, half the length of Palace of the Dead.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Unlocked by <em>Knocking on Heaven's Door</em> (Hamakaze, The Ruby Sea <span class="coord">X:6.2 Y:11.7</span>; needs the Level 63 MSQ <em>Tide Goes in, Imperials Go Out</em> and Palace of the Dead floor 50). Ends at the floor 30 boss Hiruko, then the epilogue <em>On the Shoulders of Giants</em>. Enter with a Fixed Party while alone.</p>
+    <div class="note-wrap">
+      <label for="n-sb-hoh">Note</label>
+      <textarea id="n-sb-hoh" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="sb-hildibrand" data-kind="mandatory" data-access="mixed" data-search="even further hildibrand adventures hildibrand, nashu and greg hunt the wolf burglar and the soboro sukehiro in kugane. starts with a hingan tale: nashu goes east (conspicuous man, kugane x:10.6 y:9.8). every quest step is solo; to skip queueing for the final 8-player trial (kugane ohashi, yojimbo), stop at the trial gate in 4.55. lv 70 ilvl 365 ~2h mixed">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Even Further Hildibrand Adventures done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Even Further Hildibrand Adventures<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 70</span><span class="chip">ilvl 365</span><span class="chip">~2h</span><span class="chip" data-a="mixed">Mixed</span></span>
+      <span class="gist">Hildibrand, Nashu and Greg hunt the Wolf Burglar and the Soboro Sukehiro in Kugane.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Starts with <em>A Hingan Tale: Nashu Goes East</em> (Conspicuous Man, Kugane <span class="coord">X:10.6 Y:9.8</span>). Every quest step is solo; to skip queueing for the final 8-player trial (<em>Kugane Ohashi</em>, Yojimbo), stop at the trial gate in 4.55.</p>
+    <div class="note-wrap">
+      <label for="n-sb-hildibrand">Note</label>
+      <textarea id="n-sb-hildibrand" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="sb-fourlords" data-kind="mandatory" data-access="mixed" data-search="four lords prelude (an auspicious encounter, tortoise in time) tataru and the turtle auspice soroban at reisen temple, and the tragedy of tenzen and koryu. starts with an auspicious encounter (soroban, the ruby sea x:5.7 y:15.8, after the 4.1 msq hope on the waves). open the questline and run as far as you like: pausing at the first duty door keeps the dungeons and trials optional, and they are handled in optional below. lv 70 no ilvl ~30m mixed">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Four Lords Prelude (An Auspicious Encounter, Tortoise in Time) done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Four Lords Prelude (<em>An Auspicious Encounter</em>, <em>Tortoise in Time</em>)<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 70</span><span class="chip">no ilvl</span><span class="chip">~30m</span><span class="chip" data-a="mixed">Mixed</span></span>
+      <span class="gist">Tataru and the turtle auspice Soroban at Reisen Temple, and the tragedy of Tenzen and Koryu.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Starts with <em>An Auspicious Encounter</em> (Soroban, The Ruby Sea <span class="coord">X:5.7 Y:15.8</span>, after the 4.1 MSQ <em>Hope on the Waves</em>). Open the questline and run as far as you like: pausing at the first duty door keeps the dungeons and trials optional, and they are handled in Optional below.</p>
+    <div class="note-wrap">
+      <label for="n-sb-fourlords">Note</label>
+      <textarea id="n-sb-fourlords" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="sb-crafting" data-kind="mandatory" data-access="solo" data-search="crafter &amp; gatherer to 70 + three custom deliveries manipulation, bountiful yield ii, and three heartfelt weekly storylines. none forgotten, none forsaken (m'naago, rhalgr's reach x:9.8 y:12.5), the seaweed is always greener (kurenai, kugane x:10.1 y:9.9, after his forgotten bride in sui-no-sato) and between a rock and the hard place (adkiragh, idyllshire x:5.8 y:7.0). an ala mhigan widow, the ruby princess and a qiqirn bartender. lv 60–70 no ilvl ~3h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Crafter &amp; Gatherer to 70 + Three Custom Deliveries done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Crafter &amp; Gatherer to 70 + Three Custom Deliveries<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 60–70</span><span class="chip">no ilvl</span><span class="chip">~3h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Manipulation, Bountiful Yield II, and three heartfelt weekly storylines.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p><em>None Forgotten, None Forsaken</em> (M'naago, Rhalgr's Reach <span class="coord">X:9.8 Y:12.5</span>), <em>The Seaweed Is Always Greener</em> (Kurenai, Kugane <span class="coord">X:10.1 Y:9.9</span>, after <em>His Forgotten Bride</em> in Sui-no-Sato) and <em>Between a Rock and the Hard Place</em> (Adkiragh, Idyllshire <span class="coord">X:5.8 Y:7.0</span>). An Ala Mhigan widow, the Ruby Princess and a Qiqirn bartender.</p>
+    <div class="note-wrap">
+      <label for="n-sb-crafting">Note</label>
+      <textarea id="n-sb-crafting" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="sb-namazu" data-kind="mandatory" data-access="solo" data-search="namazu allied society (the seven hundred seventy-seven year festival) arguably the funniest allied society in the game: save the whisker-folk from a prophecy by throwing a festival. two yanxia sidequest chains unlock it — courage the cowardly lupin (x:30.9 y:17.8) and perchance to hanami (x:30.3 y:18.3, leading to kurobana vs. gyorin) — before something fishy this way comes (floundering namazu, the azim steppe x:17.4 y:37.5). accepts either a crafter or a gatherer. awards the yol dance and the squeaking mikoshi float mount. about 15 days at 10 minutes a day. lv 60–70 no ilvl ~3.5h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Namazu Allied Society (The Seven Hundred Seventy-Seven Year Festival) done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Namazu Allied Society (The Seven Hundred Seventy-Seven Year Festival)<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 60–70</span><span class="chip">no ilvl</span><span class="chip">~3.5h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Arguably the funniest allied society in the game: save the Whisker-folk from a prophecy by throwing a festival.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Two Yanxia sidequest chains unlock it — <em>Courage the Cowardly Lupin</em> (<span class="coord">X:30.9 Y:17.8</span>) and <em>Perchance to Hanami</em> (<span class="coord">X:30.3 Y:18.3</span>, leading to <em>Kurobana vs. Gyorin</em>) — before <em>Something Fishy This Way Comes</em> (Floundering Namazu, The Azim Steppe <span class="coord">X:17.4 Y:37.5</span>). Accepts either a crafter or a gatherer. Awards the Yol Dance and the squeaking Mikoshi float mount. About 15 days at 10 minutes a day.</p>
+    <div class="note-wrap">
+      <label for="n-sb-namazu">Note</label>
+      <textarea id="n-sb-namazu" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="sb-scaevan" data-kind="mandatory" data-access="solo" data-search="full augmented scaevan set (ilvl 400) the last gear lock, and the highest item level the free trial allows. about 4,075 poetics from enna and eschina in rhalgr's reach (x:13.8 y:11.6). it carries you to level 75 in shadowbringers and makes the level 50 coils, level 60 alexander and the arr and heavensward extreme trials soloable. lv 70 ilvl 400 ~1h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Full Augmented Scaevan Set (ilvl 400) done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Full Augmented Scaevan Set (ilvl 400)<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 70</span><span class="chip">ilvl 400</span><span class="chip">~1h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">The last gear lock, and the highest item level the free trial allows.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>About 4,075 Poetics from Enna and Eschina in Rhalgr's Reach (<span class="coord">X:13.8 Y:11.6</span>). It carries you to Level 75 in Shadowbringers and makes the Level 50 Coils, Level 60 Alexander and the ARR and Heavensward Extreme trials soloable.</p>
+    <div class="note-wrap">
+      <label for="n-sb-scaevan">Note</label>
+      <textarea id="n-sb-scaevan" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+  <section class="section" data-kind="optional">
+  <div class="sec"><h2>Optional</h2><span class="count" data-sec="optional">0 / 10 done</span></div>
+  
+  <div class="items">
+<article class="item" data-id="sb-unsync" data-kind="optional" data-access="solo" data-search="solo the coils of bahamut and alexander unsynced both critical raid stories, experienced alone, with no group at all. enable unrestricted party (the gear icon at the top-left of the duty finder) and enter 13 coil turns and 12 alexander turns. bring a tank, healer or red mage for self-sustain on turn 9 and a12n. lv 70 ilvl 400 ~5h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Solo the Coils of Bahamut and Alexander unsynced done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 1 · Unsync Payoff</span>Solo the Coils of Bahamut and Alexander unsynced<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 70</span><span class="chip">ilvl 400</span><span class="chip">~5h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Both critical raid stories, experienced alone, with no group at all.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Enable Unrestricted Party (the gear icon at the top-left of the Duty Finder) and enter 13 Coil turns and 12 Alexander turns. Bring a tank, healer or Red Mage for self-sustain on Turn 9 and A12N.</p>
+    <div class="note-wrap">
+      <label for="n-sb-unsync">Note</label>
+      <textarea id="n-sb-unsync" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="sb-omega" data-kind="optional" data-access="queue" data-search="omega normal (deltascape, sigmascape, alphascape) cid, nero and alpha in an interdimensional tournament against exdeath, kefka, chaos and omega. starts with the hunt for omega (wedge, rhalgr's reach x:12.6 y:12.4). sets up the dragon-omicron lore that pays off in endwalker, and alpha then wanders eorzea forever. queue through normal raid roulette (~5 minutes), or solo unsynced after upgrading at level 80–90. lv 70 ilvl 295/325/355 ~3.5h queue">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Omega Normal (Deltascape, Sigmascape, Alphascape) done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 2 · Raids</span>Omega Normal (Deltascape, Sigmascape, Alphascape)<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 70</span><span class="chip">ilvl 295/325/355</span><span class="chip">~3.5h</span><span class="chip" data-a="queue">Needs players</span></span>
+      <span class="gist">Cid, Nero and Alpha in an interdimensional tournament against Exdeath, Kefka, Chaos and Omega.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Starts with <em>The Hunt for Omega</em> (Wedge, Rhalgr's Reach <span class="coord">X:12.6 Y:12.4</span>). Sets up the Dragon-Omicron lore that pays off in Endwalker, and Alpha then wanders Eorzea forever. Queue through Normal Raid Roulette (~5 minutes), or solo unsynced after upgrading at Level 80–90.</p>
+    <div class="note-wrap">
+      <label for="n-sb-omega">Note</label>
+      <textarea id="n-sb-omega" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="sb-ivalice" data-kind="optional" data-access="queue" data-search="return to ivalice yasumi matsuno's rabanastre, lighthouse and orbonne arc — and a hard prerequisite for bozja. starts with dramatis personae (keiten, kugane x:12.2 y:12.3). cannot be soloed unsynced. lv 70 ilvl 305/335/365 ~3h queue">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Return to Ivalice done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 3 · Alliance Raids</span>Return to Ivalice<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 70</span><span class="chip">ilvl 305/335/365</span><span class="chip">~3h</span><span class="chip" data-a="queue">Needs players</span></span>
+      <span class="gist">Yasumi Matsuno's Rabanastre, Lighthouse and Orbonne arc — and a hard prerequisite for Bozja.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Starts with <em>Dramatis Personae</em> (Keiten, Kugane <span class="coord">X:12.2 Y:12.3</span>). Cannot be soloed unsynced.</p>
+    <div class="note-wrap">
+      <label for="n-sb-ivalice">Note</label>
+      <textarea id="n-sb-ivalice" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="sb-fourlordsfull" data-kind="optional" data-access="queue" data-search="the four lords full clear hells' lid, the swallow's compass, byakko, suzaku and seiryu, ending beside tenzen's spirit. completes the an auspicious encounter → the fifth lord storyline started in mandatory above. queue at level 70, or solo unsynced at level 80–90 after upgrading. lv 70 ilvl 310–375 ~2.5h queue">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark The Four Lords Full Clear done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 4 · Trials</span>The Four Lords Full Clear<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 70</span><span class="chip">ilvl 310–375</span><span class="chip">~2.5h</span><span class="chip" data-a="queue">Needs players</span></span>
+      <span class="gist">Hells' Lid, the Swallow's Compass, Byakko, Suzaku and Seiryu, ending beside Tenzen's spirit.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Completes the <em>An Auspicious Encounter</em> &#8594; <em>The Fifth Lord</em> storyline started in Mandatory above. Queue at Level 70, or solo unsynced at Level 80–90 after upgrading.</p>
+    <div class="note-wrap">
+      <label for="n-sb-fourlordsfull">Note</label>
+      <textarea id="n-sb-fourlordsfull" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="sb-eureka" data-kind="optional" data-access="mixed" data-search="eureka and eurekan relics a self-contained four-zone island with its own elemental level, logos actions and the isle of val story. unlocked by and we shall call it eureka (galiena, rhalgr's reach x:9.8 y:12.5): anemos, pagos, pyros and hydatos. mobs and challenge logs are fully solo with a permanent +150% echo; spawning and killing notorious monster fates for the relic means joining other players' instance trains. lv 70 ilvl 300 synced ~15–40h mixed">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Eureka and Eurekan Relics done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 5 · Field Ops</span>Eureka and Eurekan Relics<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 70</span><span class="chip">ilvl 300 synced</span><span class="chip">~15–40h</span><span class="chip" data-a="mixed">Mixed</span></span>
+      <span class="gist">A self-contained four-zone island with its own Elemental Level, Logos Actions and the Isle of Val story.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Unlocked by <em>And We Shall Call It Eureka</em> (Galiena, Rhalgr's Reach <span class="coord">X:9.8 Y:12.5</span>): Anemos, Pagos, Pyros and Hydatos. Mobs and challenge logs are fully solo with a permanent +150% Echo; spawning and killing Notorious Monster FATEs for the relic means joining other players' instance trains.</p>
+    <div class="note-wrap">
+      <label for="n-sb-eureka">Note</label>
+      <textarea id="n-sb-eureka" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="sb-jobs" data-kind="optional" data-access="solo" data-search="red mage, samurai &amp; blue mage spells 50–70 red mage is the single strongest non-tank job in the game for soloing deep dungeons, eureka and unsynced raids. taking the red (distraught lass, ul'dah steps of thal x:14.1 y:11.7) and the way of the samurai (ul'dahn citizen, ul'dah steps of nald x:9.2 y:9.1). dualcast vercure plus mobile burst is what makes the solo runs possible. lv 50 start ilvl 115 coffer ~2h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Red Mage, Samurai &amp; Blue Mage spells 50–70 done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 6 · Jobs</span>Red Mage, Samurai &amp; Blue Mage spells 50–70<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 50 start</span><span class="chip">ilvl 115 coffer</span><span class="chip">~2h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Red Mage is the single strongest non-tank job in the game for soloing Deep Dungeons, Eureka and unsynced raids.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p><em>Taking the Red</em> (Distraught Lass, Ul'dah Steps of Thal <span class="coord">X:14.1 Y:11.7</span>) and <em>The Way of the Samurai</em> (Ul'dahn Citizen, Ul'dah Steps of Nald <span class="coord">X:9.2 Y:9.1</span>). Dualcast Vercure plus mobile burst is what makes the solo runs possible.</p>
+    <div class="note-wrap">
+      <label for="n-sb-jobs">Note</label>
+      <textarea id="n-sb-jobs" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="sb-loredungeons" data-kind="optional" data-access="queue" data-search="level 70 lore dungeons four lighthearted side-story dungeons: kugane castle, the temple of the fist, the fractal continuum (hard) and saint mocianne's arboretum (hard). unlocked in kugane and rhalgr's reach by king of the castle, to kill a coeurl, an unwanted truth and secret of the ooze. no duty support: queue at 70 or solo unsynced at 80. lv 70 ilvl 280–340 ~2h queue">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Level 70 Lore Dungeons done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 7 · Dungeons</span>Level 70 Lore Dungeons<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 70</span><span class="chip">ilvl 280–340</span><span class="chip">~2h</span><span class="chip" data-a="queue">Needs players</span></span>
+      <span class="gist">Four lighthearted side-story dungeons: Kugane Castle, the Temple of the Fist, the Fractal Continuum (Hard) and Saint Mocianne's Arboretum (Hard).</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Unlocked in Kugane and Rhalgr's Reach by <em>King of the Castle</em>, <em>To Kill a Coeurl</em>, <em>An Unwanted Truth</em> and <em>Secret of the Ooze</em>. No Duty Support: queue at 70 or solo unsynced at 80.</p>
+    <div class="note-wrap">
+      <label for="n-sb-loredungeons">Note</label>
+      <textarea id="n-sb-loredungeons" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="sb-rathalos" data-kind="optional" data-access="queue" data-search="the great hunt (rathalos) a monster hunter crossover with the 3-cart rule, mega potions in phase 2 and a talking palico. unlocked by the new king on the block (hearty hunter, kugane x:9.7 y:8.9). eight players for normal, four for extreme, or farm it unsynced at level 80–90 for the rathalos mount. lv 70 ilvl 320 ~20m queue">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark The Great Hunt (Rathalos) done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 8 · Trials</span>The Great Hunt (Rathalos)<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 70</span><span class="chip">ilvl 320</span><span class="chip">~20m</span><span class="chip" data-a="queue">Needs players</span></span>
+      <span class="gist">A Monster Hunter crossover with the 3-cart rule, Mega Potions in phase 2 and a talking Palico.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>Unlocked by <em>The New King on the Block</em> (Hearty Hunter, Kugane <span class="coord">X:9.7 Y:8.9</span>). Eight players for Normal, four for Extreme, or farm it unsynced at Level 80–90 for the Rathalos mount.</p>
+    <div class="note-wrap">
+      <label for="n-sb-rathalos">Note</label>
+      <textarea id="n-sb-rathalos" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="sb-tribes" data-kind="optional" data-access="solo" data-search="kojin &amp; ananta good for levelling a second combat job from 60 to 70 while earning the striped ray and marid mounts. heaven-sent (validated villager, the ruby sea x:6.8 y:13.3) for the kojin; brooding broodmother (m'rahz nunh, the fringes x:30.2 y:25.7) for the ananta. about 15–18 days per tribe. lv 60–70 no ilvl ~4h each solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Kojin &amp; Ananta done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 9 · Beast Tribes</span>Kojin &amp; Ananta<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 60–70</span><span class="chip">no ilvl</span><span class="chip">~4h each</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Good for levelling a second combat job from 60 to 70 while earning the Striped Ray and Marid mounts.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p><em>Heaven-sent</em> (Validated Villager, The Ruby Sea <span class="coord">X:6.8 Y:13.3</span>) for the Kojin; <em>Brooding Broodmother</em> (M'rahz Nunh, The Fringes <span class="coord">X:30.2 Y:25.7</span>) for the Ananta. About 15–18 days per tribe.</p>
+    <div class="note-wrap">
+      <label for="n-sb-tribes">Note</label>
+      <textarea id="n-sb-tribes" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="sb-deepdungeon" data-kind="optional" data-access="solo" data-search="the necromancer or lone hero palace of the dead floor 200 for &quot;the necromancer&quot;, or heaven-on-high floor 100 for &quot;lone hero&quot;. the ultimate pure-solo prestige challenge available on the free trial: 99/99 aetherpool and careful pomander management through procedural high-danger floors. lv 60 / 70 internal no ilvl ~20–50h solo">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark The Necromancer or Lone Hero done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title"><span class="rank">Rank 10 · Deep Dungeon</span>The Necromancer or Lone Hero<span class="note-dot"></span></span>
+      <span class="chips"><span class="chip">Lv 60 / 70 internal</span><span class="chip">no ilvl</span><span class="chip">~20–50h</span><span class="chip" data-a="solo">100% solo</span></span>
+      <span class="gist">Palace of the Dead floor 200 for &quot;The Necromancer&quot;, or Heaven-on-High floor 100 for &quot;Lone Hero&quot;.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    <p>The ultimate pure-solo prestige challenge available on the free trial: 99/99 Aetherpool and careful Pomander management through procedural high-danger floors.</p>
+    <div class="note-wrap">
+      <label for="n-sb-deepdungeon">Note</label>
+      <textarea id="n-sb-deepdungeon" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+  <section class="section" data-kind="excluded">
+  <div class="sec"><h2>Deliberately skipped</h2><span class="count" data-sec="excluded">0 / 4 done</span></div>
+  
+  <div class="items">
+<article class="item" data-id="sb-x-arsenal" data-kind="excluded" data-access="none" data-search="the baldesion arsenal a 56-player eureka hydatos raid that needs external discord coordination and high-level logos actions. completely antithetical to a solo-first trial checklist.">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark The Baldesion Arsenal done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">The Baldesion Arsenal<span class="note-dot"></span></span>
+      <span class="chips"></span>
+      <span class="gist">A 56-player Eureka Hydatos raid that needs external Discord coordination and high-level Logos actions. Completely antithetical to a solo-first trial checklist.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    
+    <div class="note-wrap">
+      <label for="n-sb-x-arsenal">Note</label>
+      <textarea id="n-sb-x-arsenal" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="sb-x-ultimate" data-kind="excluded" data-access="none" data-search="the unending coil of bahamut and the weapon's refrain (ultimate) 100+ hour static raid progression fights that cannot be unsynced.">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark The Unending Coil of Bahamut and The Weapon's Refrain (Ultimate) done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">The Unending Coil of Bahamut and The Weapon's Refrain (Ultimate)<span class="note-dot"></span></span>
+      <span class="chips"></span>
+      <span class="gist">100+ hour static raid progression fights that cannot be unsynced.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    
+    <div class="note-wrap">
+      <label for="n-sb-x-ultimate">Note</label>
+      <textarea id="n-sb-x-ultimate" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="sb-x-sightseeing" data-kind="excluded" data-access="none" data-search="stormblood sightseeing log #48 and #58 a brutal 30-to-90-minute pixel jumping puzzle up the exterior pegs of kugane tower, then a blind leap onto a lamppost.">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark Stormblood Sightseeing Log #48 and #58 done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">Stormblood Sightseeing Log #48 and #58<span class="note-dot"></span></span>
+      <span class="chips"></span>
+      <span class="gist">A brutal 30-to-90-minute pixel jumping puzzle up the exterior pegs of Kugane Tower, then a blind leap onto a lamppost.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    
+    <div class="note-wrap">
+      <label for="n-sb-x-sightseeing">Note</label>
+      <textarea id="n-sb-x-sightseeing" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+<article class="item" data-id="sb-x-totems" data-kind="excluded" data-access="none" data-search="99-totem kamuy mount grinding at level 70 slow and frustrating in eight-player party finder groups at the cap, when the same trials take 90 seconds once you upgrade to level 90–100.">
+  <div class="item-row">
+    <button class="tick" role="checkbox" aria-checked="false" aria-label="Mark 99-totem Kamuy mount grinding at Level 70 done"></button>
+    <button class="open" aria-expanded="false" type="button">
+      <span class="item-title">99-totem Kamuy mount grinding at Level 70<span class="note-dot"></span></span>
+      <span class="chips"></span>
+      <span class="gist">Slow and frustrating in eight-player Party Finder groups at the cap, when the same trials take 90 seconds once you upgrade to Level 90–100.</span>
+    </button>
+    <span class="caret" aria-hidden="true"></span>
+  </div>
+  <div class="item-body">
+    
+    <div class="note-wrap">
+      <label for="n-sb-x-totems">Note</label>
+      <textarea id="n-sb-x-totems" rows="2" placeholder="Where you left it, what went wrong…" spellcheck="false"></textarea>
+    </div>
+  </div>
+</article>
+  </div>
+</section>
+
+  <section class="window">
+  <header><h3>Enforced</h3><span class="sub">what actually stops you</span></header>
+  <div class="body"><ul class="enf">
+      <li data-who="game"><span class="lbl">By the game</span><p>Stormblood's 4.0–4.56 Main Scenario (<em>Beyond the Great Wall</em> through <em>A Requiem for Heroes</em>) needs eight MSQ dungeons — all with full NPC Duty Support featuring Lyse, Alphinaud, Alisaie, Gosetsu, Hien, Yugiri, Arenvald and Y'shtola — and four 8-player trials: <em>The Pool of Tribute</em> (Susano), <em>Emanation</em> (Lakshmi), <em>The Royal Menagerie</em> (Shinryu) and <em>Castrum Fluminis</em> (Tsukuyomi).</p></li>
+      <li data-who="lock"><span class="lbl">By your lock</span><p>full ilvl 400 Augmented Scaevan, all six flight maps, Shisui of the Violet Tides with bots, Doman Enclave Reconstruction, Heaven-on-High floor 30, Even Further Hildibrand, Level 70 crafter and gatherer, the Namazu festival story and all three Stormblood Custom Deliveries.</p></li>
+      <li data-who="lock"><span class="lbl">If you ever upgrade</span><p>Shadowbringers' Bozja field operation retroactively enforces the 24-player Return to Ivalice raid series.</p></li>
+  </ul></div>
+</section>
+
+  <div class="empty">Nothing matches that filter.</div>
+
+  <div class="footer-actions">
+    <button class="btn danger" type="button" data-reset="sb">Reset chapter</button>
+    <span class="spacer"></span>
+    <span style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-faint)">Saved on this device</span>
+  </div>
+</section>
+</main>
+
+<div class="saved" id="saved" role="status" aria-live="polite"></div>
+<script>
+/* FFXIV Progression Checklist — behaviour
+   Ticks, notes, filters, search and tab routing. No dependencies. */
+
+(function () {
+  "use strict";
+
+  var KEY = "ffxiv-checklist:v1";
+  var state = load();
+
+  /* ---------- storage ---------- */
+
+  function load() {
+    try {
+      var raw = localStorage.getItem(KEY);
+      if (!raw) return { ticks: {}, notes: {} };
+      var p = JSON.parse(raw);
+      return {
+        ticks: p && typeof p.ticks === "object" && p.ticks ? p.ticks : {},
+        notes: p && typeof p.notes === "object" && p.notes ? p.notes : {}
+      };
+    } catch (e) {
+      return { ticks: {}, notes: {} };
+    }
+  }
+
+  var saveTimer = null;
+  function save() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(function () {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(state));
+      } catch (e) { /* private mode: keep going, just not persisted */ }
+    }, 180);
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var el = document.getElementById("saved");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove("show"); }, 1400);
+  }
+
+  /* ---------- elements ---------- */
+
+  var pages = Array.prototype.slice.call(document.querySelectorAll(".page[data-page]"));
+  var chapterPages = pages.filter(function (p) { return p.dataset.page !== "overview"; });
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var top = document.querySelector(".top");
+  var topFill = document.querySelector(".top-bar-fill");
+
+  /* ---------- nav height for sticky toolbar ---------- */
+
+  function measureNav() {
+    if (!top) return;
+    var h = Math.round(top.getBoundingClientRect().height);
+    document.documentElement.style.setProperty("--nav-h", h + "px");
+  }
+  measureNav();
+  window.addEventListener("resize", measureNav);
+  if (window.ResizeObserver && top) new ResizeObserver(measureNav).observe(top);
+
+  /* ---------- counts ---------- */
+
+  function chapterStats(page) {
+    var out = { mandatory: { d: 0, t: 0 }, optional: { d: 0, t: 0 }, excluded: { d: 0, t: 0 } };
+    var items = page.querySelectorAll(".item");
+    for (var i = 0; i < items.length; i++) {
+      var it = items[i];
+      var k = it.dataset.kind;
+      if (!out[k]) continue;
+      out[k].t++;
+      if (it.classList.contains("is-done")) out[k].d++;
+    }
+    return out;
+  }
+
+  function recount() {
+    var g = { m: { d: 0, t: 0 }, o: { d: 0, t: 0 }, x: { d: 0, t: 0 } };
+
+    chapterPages.forEach(function (page) {
+      var key = page.dataset.page;
+      var s = chapterStats(page);
+
+      setText(page, '[data-n="mandatory"]', s.mandatory.d + "/" + s.mandatory.t);
+      setText(page, '[data-n="optional"]', s.optional.d + "/" + s.optional.t);
+      setText(page, '[data-n="excluded"]', s.excluded.d + "/" + s.excluded.t);
+
+      setWidth(page, '[data-bar="mandatory"]', pct(s.mandatory));
+      setWidth(page, '[data-bar="optional"]', pct(s.optional));
+      setWidth(page, '[data-bar="excluded"]', pct(s.excluded));
+
+      setText(page, '[data-sec="mandatory"]', s.mandatory.d + " / " + s.mandatory.t + " done");
+      setText(page, '[data-sec="optional"]', s.optional.d + " / " + s.optional.t + " done");
+      setText(page, '[data-sec="excluded"]', s.excluded.d + " / " + s.excluded.t + " marked");
+
+      var tab = tabs.filter(function (t) { return t.dataset.tab === key; })[0];
+      if (tab) {
+        setText(tab, ".t-count", s.mandatory.d + "/" + s.mandatory.t);
+        tab.dataset.done = s.mandatory.t > 0 && s.mandatory.d === s.mandatory.t ? "yes" : "no";
+      }
+
+      var tile = document.querySelector('[data-tile="' + key + '"]');
+      if (tile) {
+        setText(tile, '[data-tn]', s.mandatory.d + " of " + s.mandatory.t + " locked items done");
+        setWidth(tile, '[data-tb]', pct(s.mandatory));
+      }
+
+      g.m.d += s.mandatory.d; g.m.t += s.mandatory.t;
+      g.o.d += s.optional.d; g.o.t += s.optional.t;
+      g.x.d += s.excluded.d; g.x.t += s.excluded.t;
+    });
+
+    setText(document, '[data-tot="mandatory"]', g.m.d);
+    setText(document, '[data-tot="optional"]', g.o.d);
+    setText(document, '[data-tot="skipped"]', g.x.d);
+    if (topFill) topFill.style.width = pct(g.m) + "%";
+
+    applyFilters();
+  }
+
+  function pct(o) { return o.t ? Math.round((o.d / o.t) * 100) : 0; }
+
+  function setText(root, sel, txt) {
+    var el = root.querySelector(sel);
+    if (el) el.textContent = txt;
+  }
+  function setWidth(root, sel, w) {
+    var el = root.querySelector(sel);
+    if (el) el.style.width = w + "%";
+  }
+
+  /* ---------- filters ---------- */
+
+  var filter = { kind: "all", access: "any", left: false, q: "" };
+
+  function applyFilters() {
+    chapterPages.forEach(function (page) {
+      var shown = 0;
+      var items = page.querySelectorAll(".item");
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        var ok = true;
+        if (filter.kind !== "all" && it.dataset.kind !== filter.kind) ok = false;
+        if (ok && filter.access === "solo" && it.dataset.access !== "solo") ok = false;
+        if (ok && filter.access === "group" && it.dataset.access !== "queue" && it.dataset.access !== "mixed") ok = false;
+        if (ok && filter.left && it.classList.contains("is-done")) ok = false;
+        if (ok && filter.q && (it.dataset.search || "").indexOf(filter.q) === -1) ok = false;
+        it.hidden = !ok;
+        if (ok) shown++;
+      }
+
+      page.querySelectorAll(".section").forEach(function (sec) {
+        var any = sec.querySelector(".item:not([hidden])");
+        sec.hidden = !any;
+      });
+
+      page.classList.toggle("is-empty", shown === 0);
+    });
+  }
+
+  function setKind(kind) {
+    filter.kind = kind;
+    document.querySelectorAll('[data-fk]').forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.fk === kind ? "true" : "false");
+    });
+    applyFilters();
+  }
+
+  function setAccess(access) {
+    filter.access = access;
+    document.querySelectorAll('[data-fa]').forEach(function (b) {
+      b.setAttribute("aria-pressed", b.dataset.fa === access ? "true" : "false");
+    });
+    applyFilters();
+  }
+
+  /* ---------- routing ---------- */
+
+  function showTab(name, opts) {
+    if (!name) name = "overview";
+    if (!pages.some(function (p) { return p.dataset.page === name; })) name = "overview";
+    pages.forEach(function (p) {
+      p.classList.toggle("is-active", p.dataset.page === name);
+    });
+    tabs.forEach(function (t) {
+      var on = t.dataset.tab === name;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    if (!opts || opts.keepScroll !== true) window.scrollTo(0, 0);
+    measureNav();
+  }
+
+  function currentPage() {
+    return pages.filter(function (p) { return p.classList.contains("is-active"); })[0] || pages[0];
+  }
+
+  function route() {
+    var h = (location.hash || "").replace(/^#/, "");
+    showTab(h || "overview");
+  }
+
+  window.addEventListener("hashchange", route);
+
+  /* ---------- ticks ---------- */
+
+  function setDone(item, done, silent) {
+    var id = item.dataset.id;
+    item.classList.toggle("is-done", done);
+    var tick = item.querySelector(".tick");
+    if (tick) tick.setAttribute("aria-checked", done ? "true" : "false");
+    if (done) state.ticks[id] = Date.now();
+    else delete state.ticks[id];
+    save();
+    if (!silent) recount();
+  }
+
+  /* ---------- notes ---------- */
+
+  function note(el) {
+    var item = el.closest(".item");
+    var id = item.dataset.id;
+    var v = el.value;
+    if (v.trim()) { state.notes[id] = v; item.classList.add("has-note"); }
+    else { delete state.notes[id]; item.classList.remove("has-note"); }
+    save();
+  }
+
+  /* ---------- expand ---------- */
+
+  function setOpen(item, open) {
+    item.classList.toggle("is-open", open);
+    var btn = item.querySelector(".open");
+    if (btn) btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+
+  /* ---------- wiring ---------- */
+
+  document.addEventListener("click", function (e) {
+    var tick = e.target.closest(".tick");
+    if (tick) {
+      var item = tick.closest(".item");
+      setDone(item, !item.classList.contains("is-done"));
+      return;
+    }
+
+    var open = e.target.closest(".open");
+    if (open) {
+      var it = open.closest(".item");
+      setOpen(it, !it.classList.contains("is-open"));
+      return;
+    }
+
+    var tab = e.target.closest(".tab");
+    if (tab) {
+      location.hash = tab.dataset.tab;
+      return;
+    }
+
+    var tile = e.target.closest(".tile");
+    if (tile) {
+      location.hash = tile.dataset.tile;
+      return;
+    }
+
+    var fk = e.target.closest("[data-fk]");
+    if (fk) {
+      var k = fk.dataset.fk;
+      setKind(filter.kind === k && k !== "all" ? "all" : k);
+      return;
+    }
+
+    var fa = e.target.closest("[data-fa]");
+    if (fa) {
+      var a = fa.dataset.fa;
+      setAccess(filter.access === a ? "any" : a);
+      return;
+    }
+
+    var lf = e.target.closest("[data-left]");
+    if (lf) {
+      filter.left = !filter.left;
+      lf.setAttribute("aria-pressed", filter.left ? "true" : "false");
+      applyFilters();
+      return;
+    }
+
+    var jump = e.target.closest(".jump");
+    if (jump) {
+      var id = jump.dataset.target;
+      var target = document.querySelector('.item[data-id="' + id + '"]');
+      if (!target) return;
+      var page = target.closest(".page");
+      filter.kind = "all"; filter.access = "any"; filter.left = false; filter.q = "";
+      resetToolbar();
+      location.hash = page.dataset.page;
+      setOpen(target, true);
+      setTimeout(function () {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+      }, 60);
+      return;
+    }
+
+    var reset = e.target.closest("[data-reset]");
+    if (reset) { doReset(reset.dataset.reset); return; }
+  });
+
+  document.addEventListener("input", function (e) {
+    var input = e.target.closest(".search input");
+    if (!input) return;
+    filter.q = input.value.trim().toLowerCase();
+    input.closest(".search").classList.toggle("has-q", input.value.length > 0);
+    applyFilters();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      var active = document.activeElement;
+      if (active && active.classList && active.classList.contains("search-input")) {
+        active.value = ""; active.blur();
+        filter.q = "";
+        active.closest(".search").classList.remove("has-q");
+        applyFilters();
+      }
+    }
+  });
+
+  document.addEventListener("click", function (e) {
+    var clear = e.target.closest(".search .clear");
+    if (!clear) return;
+    var wrap = clear.closest(".search");
+    var input = wrap.querySelector("input");
+    input.value = "";
+    wrap.classList.remove("has-q");
+    filter.q = "";
+    applyFilters();
+    input.focus();
+  });
+
+  document.addEventListener("input", function (e) {
+    var ta = e.target.closest(".note-wrap textarea");
+    if (!ta) return;
+    note(ta);
+  });
+
+  function resetToolbar() {
+    document.querySelectorAll(".search").forEach(function (s) {
+      var i = s.querySelector("input");
+      if (i) i.value = "";
+      s.classList.remove("has-q");
+    });
+    setKind("all");
+    setAccess("any");
+  }
+
+  /* ---------- reset ---------- */
+
+  var armed = null;
+  function doReset(scope) {
+    var btn = armed === scope ? document.querySelector('[data-reset="' + scope + '"]') : null;
+    if (!btn) {
+      armed = scope;
+      var b = document.querySelectorAll('[data-reset="' + scope + '"]');
+      b.forEach(function (x) {
+        x.dataset.label = x.textContent;
+        x.textContent = "Tap again to confirm";
+        x.classList.add("confirm");
+      });
+      setTimeout(function () {
+        if (armed === scope) { armed = null; restoreResetLabels(); }
+      }, 4000);
+      return;
+    }
+
+    var ids = [];
+    if (scope === "all") {
+      document.querySelectorAll(".item").forEach(function (i) { ids.push([i, true]); });
+      state.ticks = {};
+      state.notes = {};
+      document.querySelectorAll(".note-wrap textarea").forEach(function (t) { t.value = ""; });
+      document.querySelectorAll(".item").forEach(function (i) { i.classList.remove("has-note"); });
+    } else {
+      var page = document.querySelector('.page[data-page="' + scope + '"]');
+      if (page) page.querySelectorAll(".item").forEach(function (i) {
+        delete state.ticks[i.dataset.id];
+        delete state.notes[i.dataset.id];
+        i.classList.remove("has-note");
+        var t = i.querySelector("textarea");
+        if (t) t.value = "";
+      });
+    }
+    document.querySelectorAll(".item").forEach(function (i) {
+      i.classList.toggle("is-done", !!state.ticks[i.dataset.id]);
+      var tk = i.querySelector(".tick");
+      if (tk) tk.setAttribute("aria-checked", state.ticks[i.dataset.id] ? "true" : "false");
+    });
+    save();
+    recount();
+    armed = null;
+    restoreResetLabels();
+    toast("Progress cleared");
+  }
+
+  function restoreResetLabels() {
+    document.querySelectorAll("[data-reset]").forEach(function (x) {
+      if (x.dataset.label) {
+        x.textContent = x.dataset.label;
+        delete x.dataset.label;
+      }
+      x.classList.remove("confirm");
+    });
+  }
+
+  /* ---------- boot ---------- */
+
+  document.querySelectorAll(".item").forEach(function (item) {
+    var id = item.dataset.id;
+    if (state.ticks[id]) {
+      item.classList.add("is-done");
+      var tick = item.querySelector(".tick");
+      if (tick) tick.setAttribute("aria-checked", "true");
+    }
+    var ta = item.querySelector("textarea");
+    if (ta) {
+      if (state.notes[id]) {
+        ta.value = state.notes[id];
+        item.classList.add("has-note");
+      }
+    }
+  });
+
+  if (!location.hash) history.replaceState(null, "", "#overview");
+  route();
+  recount();
+
+  /* service worker: offline after the first visit */
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    window.addEventListener("load", function () {
+      navigator.serviceWorker.register("sw.js").catch(function () {});
+    });
+  }
+})();
+
+</script>
+</body>
+</html>
