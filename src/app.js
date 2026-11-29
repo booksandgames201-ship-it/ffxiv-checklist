@@ -253,6 +253,14 @@
       return;
     }
 
+    // tapping the caret or the row edge also expands, but never ticks
+    var row = e.target.closest(".item-row");
+    if (row && !e.target.closest(".tick")) {
+      var rowItem = row.closest(".item");
+      setOpen(rowItem, !rowItem.classList.contains("is-open"));
+      return;
+    }
+
     var tab = e.target.closest(".tab");
     if (tab) {
       location.hash = tab.dataset.tab;
@@ -436,7 +444,10 @@
   recount();
 
   /* service worker: offline after the first visit */
-  if ("serviceWorker" in navigator && location.protocol === "https:") {
+  var secureOrigin =
+    location.protocol === "https:" ||
+    /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  if ("serviceWorker" in navigator && secureOrigin) {
     window.addEventListener("load", function () {
       navigator.serviceWorker.register("sw.js").catch(function () {});
     });
