@@ -286,6 +286,26 @@ ${items}
 </section>`;
 }
 
+function renderToolbar() {
+  return `<div class="toolbar">
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#d8c79a" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="#d8c79a" stroke-width="2" stroke-linecap="round"/></svg>
+      <input class="search-input" type="search" placeholder="Find a quest, NPC or place…" aria-label="Search this chapter" autocomplete="off">
+      <button class="clear" type="button" aria-label="Clear search">&times;</button>
+    </div>
+    <div class="filters">
+      <button class="chip-btn" type="button" data-fk="all" aria-pressed="true">All</button>
+      <button class="chip-btn" type="button" data-fk="mandatory" aria-pressed="false">Mandatory</button>
+      <button class="chip-btn" type="button" data-fk="optional" aria-pressed="false">Optional</button>
+      <button class="chip-btn" type="button" data-fk="excluded" aria-pressed="false">Skipped</button>
+      <span class="sep" aria-hidden="true"></span>
+      <button class="chip-btn" type="button" data-left aria-pressed="false">What's left</button>
+      <button class="chip-btn" type="button" data-fa="solo" aria-pressed="false">Solo</button>
+      <button class="chip-btn" type="button" data-fa="group" aria-pressed="false">Needs players</button>
+    </div>
+  </div>`;
+}
+
 function renderGates(ch) {
   if (!ch.gates) return "";
   const rows = ch.gates.bullets
@@ -355,25 +375,9 @@ function renderChapterPage(ch) {
     </div>
   </div>
 
-  ${renderGates(ch)}
+  ${renderToolbar()}
 
-  <div class="toolbar">
-    <div class="search">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="#d8c79a" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="#d8c79a" stroke-width="2" stroke-linecap="round"/></svg>
-      <input class="search-input" type="search" placeholder="Find a quest, NPC or place…" aria-label="Search this chapter" autocomplete="off">
-      <button class="clear" type="button" aria-label="Clear search">&times;</button>
-    </div>
-    <div class="filters">
-      <button class="chip-btn" type="button" data-fk="all" aria-pressed="true">All</button>
-      <button class="chip-btn" type="button" data-fk="mandatory" aria-pressed="false">Mandatory</button>
-      <button class="chip-btn" type="button" data-fk="optional" aria-pressed="false">Optional</button>
-      <button class="chip-btn" type="button" data-fk="excluded" aria-pressed="false">Skipped</button>
-      <span class="sep" aria-hidden="true"></span>
-      <button class="chip-btn" type="button" data-left aria-pressed="false">What's left</button>
-      <button class="chip-btn" type="button" data-fa="solo" aria-pressed="false">Solo</button>
-      <button class="chip-btn" type="button" data-fa="group" aria-pressed="false">Needs players</button>
-    </div>
-  </div>
+  ${renderGates(ch)}
 
   ${renderSection(ch.mandatory, "mandatory", "Mandatory")}
   ${renderSection(ch.optional, "optional", "Optional")}

@@ -24,13 +24,20 @@
   }
 
   var saveTimer = null;
+  function write() {
+    try {
+      localStorage.setItem(KEY, JSON.stringify(state));
+    } catch (e) { /* private mode: keep going, just not persisted */ }
+  }
   function save() {
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(function () {
-      try {
-        localStorage.setItem(KEY, JSON.stringify(state));
-      } catch (e) { /* private mode: keep going, just not persisted */ }
-    }, 180);
+    saveTimer = setTimeout(write, 180);
+  }
+  // Ticks are written straight away: a phone tab can be swiped away in
+  // less time than a debounce, and losing a tick reads as a broken app.
+  function saveNow() {
+    clearTimeout(saveTimer);
+    write();
   }
 
   var toastTimer = null;
@@ -213,10 +220,11 @@
     if (tick) tick.setAttribute("aria-checked", done ? "true" : "false");
     if (done) state.ticks[id] = Date.now();
     else delete state.ticks[id];
-    save();
+    saveNow();
     if (!silent) recount();
   }
 
+  /* ---------- notes ---------- */
   /* ---------- notes ---------- */
 
   function note(el) {
@@ -404,7 +412,7 @@
       var tk = i.querySelector(".tick");
       if (tk) tk.setAttribute("aria-checked", state.ticks[i.dataset.id] ? "true" : "false");
     });
-    save();
+    saveNow();
     recount();
     armed = null;
     restoreResetLabels();
